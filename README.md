@@ -26,12 +26,13 @@ python scripts/fetch_austin.py     # re-pull raw inputs from public APIs (keyles
 | D — presence-median split | crime 5.3x, violent 5.2x, **presence 5.5x** — ratios identical |
 | E — block-group × hour cells (n=12,921) | slope 0.86 |
 | F — per-BG night/day crime ~ night/day service | slope 0.53 (honest residual: consumption) |
-| G — per-category slopes | Theft **1.01** · Simple assault **1.01** · Auto theft 0.91 · Robbery 0.76 — vs Arson 0.10 · Weapons **0.19** · Child abuse 0.31 · **Homicide 0.06** · Prostitution 0.00 |
+| G — per-category scaling (quasi-Poisson, corrected 12-23) | nearly everything scales ≈0.7–1.2 with presence per resident: Child abuse 0.75 · Homicide **1.02** · Weapons **1.11** · Robbery 1.19 · Theft 1.14 · Trespassing 1.39 — the earlier "homicide 0.06 flat tail" was sparse-count compression, **withdrawn** |
 | I1 — NIBRS victim×offender race pairs (TX/IL 2024 microdata) | cross-group violent encounters **0.2–0.6×** random-mixing expectation, within-group 1.2–3.4× — composition coefficients measure encounter-network adjacency |
 | I2 — NIBRS victim residency | ≥**16%** of homicide victims (of known-status) are nonresidents of the reporting jurisdiction — the per-capita denominator is measurably contaminated (lower bound) |
-| I3 — NIBRS relationship structure | Robbery 51–66% stranger; homicide 60–74% known — the TEST G two-regime split holds outside Austin |
+| I3 — NIBRS relationship structure | Robbery 51–66% stranger; homicide 60–74% known — relationship-structure regime split holds outside Austin |
+| I4 — NIBRS race vs LOCAL population (Austin/Chicago) | involvement skewed ×2.7 vs population share; cross-race pairs: homicide homophilous (Chicago O/E 0.45), robbery heterophilous (O/E 2.3–4.9) — expressive violence stays inside the known network, acquisitive violence hunts across group lines |
 
-TEST G is the crux: the categories that dominate scary per-capita headlines scale with crowds; the lethal and domestic categories do not move with crowds at all. They are a separate, place-bound phenomenon — real, but a different object than the volume-crime rates shell charts quote.
+TEST G (corrected) is the crux: with a proper count model, virtually every CAD category — including homicide and weapons — scales ≈1 with who is physically present. The per-capita shell denominators count a population that is not the exposure base. Lethal and domestic categories are real and place-bound, but their distinction from volume crime is in **relationship structure** (NIBRS I3/I4: known-network vs stranger-across-groups), not in failure to scale with presence.
 
 Citywide, crime calls per non-crime service call is **flat across all 24 hours** (0.17–0.25, 1.3x peak at 2 a.m.): risk per encounter barely varies — encounters move around.
 

@@ -18,7 +18,7 @@ D = lambda f: os.path.join(ROOT, 'data', f)
 CRIME = ['Auto Theft','Simple Assault','Aggravated Assault','Shoot/Stab','Theft','Burglary','Robbery',
          'Sex Crimes','Homicide','Arson','Weapons/Firearms Violations','Intimidation','Drugs','DUI/DWI',
          'Property Damage/Vandalism','Fraud/Forgery','Prostitution','Viol PO/Bond','Child Abuse/Neglect']
-VIOLENT = {'Simple Assault','Aggravated Assault','Shoot/Stab','Robbery','Sex Crimes','Homicide','Arson','Weapons/Firearms Violations'}
+VIOLENT = {'Simple Assault','Aggravated Assault','Shoot/Stab','Robbery','Sex Crimes','Homicide','Intimidation','Weapons/Firearms Violations'}  # Intimidation in, Arson out (property) — matches committed austin_bg_test.json (verified 12-23)
 SERVICE = ['Disturbance','Welfare Check','Alarms','Suspicious Things','Crashes','Traffic Stop/Hazard',
            'Assistance','Missing Persons/Kidnapping','Animal Related','Deceased/Injured','Lost/Found Property',
            'Administrative','Trespassing','Disorderly Conduct']
