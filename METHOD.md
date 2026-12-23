@@ -100,3 +100,31 @@ The claim "homicide/weapons/child-abuse/arson do not scale with presence" is **w
 Read: two different things get averaged together in shell charts. (1) *Who gets involved* is skewed relative to residents (both cities' homicide involvement is ~2.7× Black share of population — a selection/policing-skewed quantity, not a mixing statement). (2) *Who meets whom* is category-specific: expressive violence is homophilous (Chicago homicide cross-pair 0.45× population-random), predatory robbery is heterophilous (offenders hunt across group lines where victims/congregation are, O/E 2.3–4.9). TEST I1's fixed-margin O/E (all cross-pairs <1) conditions on the involved marginals and so hides (1); I4 vs population shares exposes both. The network object is confirmed with a finer shape: expressive violence runs inside the known network; acquisitive violence crosses group lines into crowd space.
 
 **Net effect on the rebuttal (corrected):** the shell denominators fail for (i) presence/exposure (phase 1 — now even more broadly, since nearly ALL categories scale with presence), (ii) category mixing (phase 2 — softened: not "lethal doesn't scale" but "lethal is relationship-structured"), (iii) contaminated per-capita denominators, ≥16% nonresident homicide victims (phase 4). Race composition residuals survive multiplicity correction and read as contact-network adjacency (I1+I4), not population propensity. The strongest single sentence is now: **crime counts scale with who is physically there, not with who is registered as living there.**
+
+---
+
+## Phase 6 addendum — TEST I5: the over-policing monitor (2026-12-23)
+
+Question (from thread): are the I4 involvement skews an artifact of over-policing? Fold in stop-level enforcement data as a separate layer.
+
+**Data.** Long Beach RIPA 2024 microdata, data.longbeach.gov ODS portal (`police-stop-data-ripa-copy`), 8,286 stops, per-stop perceived race + reason + search/detain/arrest/contraband flags (`scripts/lb_ripa.py` → `lb_ripa_agg.py`). Population base = ACS 2023 B03002 (Hispanic split out, matching RIPA categories; verified against the rendered data.census.gov table — G2023 layout puts the NOT-HISPANIC block at cells 002–011, Hispanic at 012–021). LA and Chicago stop microdata endpoints (data.lacity.org bwdf-y5fe; data.cityofchicago.org cw86-y2m7) are sunset/410 — LB is the pilot.
+
+**TEST I5 — stop share vs resident share (`scripts/lb_ripa_i5.py`):**
+
+| race | pop share | stop share | skew | detain% | search% | hit/search% |
+| Hispanic/Latine | 43.4% | 43.3% | **1.00x** | 30.4 | 15.7 | 21.1 |
+| Black | 11.5% | 23.7% | **2.06x** | 37.7 | 22.9 | 25.2 |
+| White | 27.2% | 19.7% | 0.72x | 27.7 | 15.4 | 20.7 |
+| Asian | 12.5% | 5.9% | 0.47x | 17.0 | 7.4 | 25.0 |
+| Two+ | 4.1% | 4.0% | 0.99x | 15.5 | 9.0 | 20.0 |
+
+77.4% of stops are traffic-violation-initiated. ME/SA row omitted (pop proxy unstable, n=206).
+
+**Fold-in read (three findings):**
+1. **The I4 offender skew is bounded below by the stop pipeline.** LB Black stop skew 2.06x vs NIBRS known-offender skew 2.35x (agg assault) / 3.32x (robbery) / 2.86x (homicide, n=38). Same order of magnitude — arrest-recorded "who offends" inherits "who gets stopped." Known-offender counts must be read as enforcement-contact-conditioned, not raw involvement. (Victim-side skews are less pipeline-bound: LB robbery victim B skew 0.9x — victims are found through reporting, not searches.)
+2. **Yield parity → excess contact is not yield-justified.** Hit-rate-per-search is nearly equal across races (Black 25.2, Asian 25.0, Hisp 21.1, White 20.7) while Black search rate (22.9% of stops) runs 1.5x White (15.4%). Extra searches recover contraband at the same rate: textbook over-policing signature. Asian cells are the mirror: 0.47x stop skew but 25% yield = under-searched per yield.
+3. **Stops also track presence, not residents.** Hispanic stop share = exactly resident share (1.00x) in a city with a large daytime workforce (port, CSULB, downtown employment). If Hispanic daytime presence exceeds 43%, stop-parity-vs-residents is under-stopping per person present — the stolen-base denominator leak applies to enforcement counts too.
+
+**Honest limits:** RIPA race is officer-perceived, self-reported ACS is not; ACS 2023 changed race reporting (alone shares down, Two+ up); LB homicide NIBRS cells n=38; one city pilot; stops ≠ per-capita stop *rate* (denominator = residents not present persons).
+
+**Net effect on the rebuttal:** over-policing is real and measurable in LB (finding 2), and it contaminates the known-offender race marginals that shell-denominator charts silently rely on (finding 1) — but it does not rescue the per-resident framing: the enforcement counts themselves leak residents-vs-present (finding 3). The two critiques compose rather than cancel: crime data reflects who is stopped, and stop data reflects who is there.
