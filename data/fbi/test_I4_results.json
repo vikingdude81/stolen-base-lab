@@ -1,5 +1,5 @@
 {
- "TX_homicide": {
+ "Austin_homicide": {
   "city": "Austin",
   "group": "homicide",
   "pop_share": {
@@ -71,7 +71,7 @@
    "BW": 1.56
   }
  },
- "TX_robbery": {
+ "Austin_robbery": {
   "city": "Austin",
   "group": "robbery",
   "pop_share": {
@@ -146,7 +146,7 @@
    "AW": 0.35
   }
  },
- "TX_agg_assault": {
+ "Austin_agg_assault": {
   "city": "Austin",
   "group": "agg_assault",
   "pop_share": {
@@ -226,7 +226,7 @@
    "AA": 0.2
   }
  },
- "IL_homicide": {
+ "Chicago_homicide": {
   "city": "Chicago",
   "group": "homicide",
   "pop_share": {
@@ -287,7 +287,7 @@
   "off_B_share": 0.7815,
   "pairs_n": 270,
   "pairs_cross": 0.1037037037037037,
-  "exp_cross_pop": 0.5825954042906017,
+  "exp_cross_pop": 0.5825954042906019,
   "O_E_cross": 0.178,
   "O_E_WW": 0.666,
   "O_E_BB": 5.082,
@@ -298,7 +298,7 @@
    "BW": 0.21
   }
  },
- "IL_robbery": {
+ "Chicago_robbery": {
   "city": "Chicago",
   "group": "robbery",
   "pop_share": {
@@ -361,7 +361,7 @@
   "off_B_share": 0.8535,
   "pairs_n": 13433,
   "pairs_cross": 0.5511054864884984,
-  "exp_cross_pop": 0.5825954042906017,
+  "exp_cross_pop": 0.5825954042906019,
   "O_E_cross": 0.946,
   "O_E_WW": 0.416,
   "O_E_BB": 2.386,
@@ -379,7 +379,7 @@
    "IW": 0.13
   }
  },
- "IL_agg_assault": {
+ "Chicago_agg_assault": {
   "city": "Chicago",
   "group": "agg_assault",
   "pop_share": {
@@ -442,7 +442,7 @@
   "off_B_share": 0.7354,
   "pairs_n": 5120,
   "pairs_cross": 0.273046875,
-  "exp_cross_pop": 0.5825954042906017,
+  "exp_cross_pop": 0.5825954042906019,
   "O_E_cross": 0.469,
   "O_E_WW": 0.815,
   "O_E_BB": 3.582,
@@ -457,6 +457,478 @@
    "AW": 0.27,
    "WA": 0.08,
    "IW": 0.22
+  }
+ },
+ "LA_homicide": {
+  "city": "Los Angeles",
+  "group": "homicide",
+  "pop_share": {
+   "W": 0.6308,
+   "B": 0.1439,
+   "A": 0.2033,
+   "I": 0.0196,
+   "H": 0.0025
+  },
+  "vict_n_known": 181,
+  "vict_n_unknown": 1,
+  "vict_share": {
+   "W": 0.6409,
+   "B": 0.337,
+   "A": 0.0221,
+   "I": 0.0,
+   "H": 0.0
+  },
+  "vict_skew": {
+   "W": 1.02,
+   "B": 2.34
+  },
+  "vict_n": {
+   "W": 116,
+   "B": 61,
+   "A": 4,
+   "I": 0,
+   "H": 0
+  },
+  "off_n_known": 199,
+  "off_n_partial_unknown": 35,
+  "off_share": {
+   "W": 0.6633,
+   "B": 0.3317,
+   "A": 0.005,
+   "I": 0.0,
+   "H": 0.0
+  },
+  "off_skew": {
+   "W": 1.05,
+   "B": 2.31,
+   "A": null,
+   "I": null,
+   "H": null
+  },
+  "off_n": {
+   "W": 132,
+   "B": 66,
+   "A": 1,
+   "I": 0,
+   "H": 0
+  },
+  "pop_W_share": 0.6308,
+  "pop_B_share": 0.1439,
+  "vict_W_share": 0.6409,
+  "vict_B_share": 0.337,
+  "off_W_share": 0.6633,
+  "off_B_share": 0.3317,
+  "pairs_n": 199,
+  "pairs_cross": 0.19597989949748743,
+  "exp_cross_pop": 0.5397102632312336,
+  "O_E_cross": 0.363,
+  "O_E_WW": 1.415,
+  "O_E_BB": 11.651,
+  "O_E_full": {
+   "WW": 1.41,
+   "BW": 1.0,
+   "BB": 11.65,
+   "WB": 0.94
+  }
+ },
+ "LA_robbery": {
+  "city": "Los Angeles",
+  "group": "robbery",
+  "pop_share": {
+   "W": 0.6308,
+   "B": 0.1439,
+   "A": 0.2033,
+   "I": 0.0196,
+   "H": 0.0025
+  },
+  "vict_n_known": 5936,
+  "vict_n_unknown": 1890,
+  "vict_share": {
+   "W": 0.7611,
+   "B": 0.1424,
+   "A": 0.09,
+   "I": 0.0056,
+   "H": 0.001
+  },
+  "vict_skew": {
+   "W": 1.21,
+   "B": 0.99,
+   "A": 0.44,
+   "I": 0.28
+  },
+  "vict_n": {
+   "W": 4518,
+   "B": 845,
+   "A": 534,
+   "I": 33,
+   "H": 6
+  },
+  "off_n_known": 9619,
+  "off_n_partial_unknown": 1372,
+  "off_share": {
+   "W": 0.4857,
+   "B": 0.5051,
+   "A": 0.0077,
+   "I": 0.0002,
+   "H": 0.0012
+  },
+  "off_skew": {
+   "W": 0.77,
+   "B": 3.51,
+   "A": 0.04,
+   "I": null,
+   "H": 0.51
+  },
+  "off_n": {
+   "W": 4672,
+   "B": 4859,
+   "A": 74,
+   "I": 2,
+   "H": 12
+  },
+  "pop_W_share": 0.6308,
+  "pop_B_share": 0.1439,
+  "vict_W_share": 0.7611,
+  "vict_B_share": 0.1424,
+  "off_W_share": 0.4857,
+  "off_B_share": 0.5051,
+  "pairs_n": 9619,
+  "pairs_cross": 0.47925979831583326,
+  "exp_cross_pop": 0.5397102632312336,
+  "O_E_cross": 0.888,
+  "O_E_WW": 1.041,
+  "O_E_BB": 5.027,
+  "O_E_full": {
+   "BW": 0.4,
+   "WW": 1.04,
+   "WB": 3.87,
+   "AB": 1.61,
+   "AW": 0.25,
+   "BB": 5.03,
+   "WA": 0.03,
+   "AA": 0.06,
+   "IB": 0.88,
+   "HB": 1.76,
+   "IW": 0.26,
+   "BA": 0.05,
+   "WH": 0.8
+  }
+ },
+ "LA_agg_assault": {
+  "city": "Los Angeles",
+  "group": "agg_assault",
+  "pop_share": {
+   "W": 0.6308,
+   "B": 0.1439,
+   "A": 0.2033,
+   "I": 0.0196,
+   "H": 0.0025
+  },
+  "vict_n_known": 19541,
+  "vict_n_unknown": 4028,
+  "vict_share": {
+   "W": 0.6971,
+   "B": 0.2152,
+   "A": 0.0833,
+   "I": 0.0032,
+   "H": 0.0011
+  },
+  "vict_skew": {
+   "W": 1.11,
+   "B": 1.5,
+   "A": 0.41,
+   "I": 0.16,
+   "H": 0.46
+  },
+  "vict_n": {
+   "W": 13623,
+   "B": 4206,
+   "A": 1627,
+   "I": 63,
+   "H": 22
+  },
+  "off_n_known": 16522,
+  "off_n_partial_unknown": 7878,
+  "off_share": {
+   "W": 0.6221,
+   "B": 0.3594,
+   "A": 0.0156,
+   "I": 0.0015,
+   "H": 0.0015
+  },
+  "off_skew": {
+   "W": 0.99,
+   "B": 2.5,
+   "A": 0.08,
+   "I": 0.07,
+   "H": 0.59
+  },
+  "off_n": {
+   "W": 10278,
+   "B": 5938,
+   "A": 258,
+   "I": 24,
+   "H": 24
+  },
+  "pop_W_share": 0.6308,
+  "pop_B_share": 0.1439,
+  "vict_W_share": 0.6971,
+  "vict_B_share": 0.2152,
+  "off_W_share": 0.6221,
+  "off_B_share": 0.3594,
+  "pairs_n": 16522,
+  "pairs_cross": 0.3041399346326111,
+  "exp_cross_pop": 0.5397102632312336,
+  "O_E_cross": 0.564,
+  "O_E_WW": 1.315,
+  "O_E_BB": 8.007,
+  "O_E_full": {
+   "BW": 0.77,
+   "WW": 1.32,
+   "WB": 1.93,
+   "AW": 0.21,
+   "BB": 8.01,
+   "HW": 0.35,
+   "WA": 0.06,
+   "AB": 0.57,
+   "IW": 0.13,
+   "AA": 0.15,
+   "BA": 0.05,
+   "IB": 0.39,
+   "WI": 0.07,
+   "HB": 1.19,
+   "WH": 0.74,
+   "II": 0.94
+  }
+ },
+ "LB_homicide": {
+  "city": "Long Beach",
+  "group": "homicide",
+  "pop_share": {
+   "W": 0.6092,
+   "B": 0.1747,
+   "A": 0.1872,
+   "I": 0.0204,
+   "H": 0.0086
+  },
+  "vict_n_known": 39,
+  "vict_n_unknown": 0,
+  "vict_share": {
+   "W": 0.5385,
+   "B": 0.4615,
+   "A": 0.0,
+   "I": 0.0,
+   "H": 0.0
+  },
+  "vict_skew": {
+   "W": 0.88,
+   "B": 2.64
+  },
+  "vict_n": {
+   "W": 21,
+   "B": 18,
+   "A": 0,
+   "I": 0,
+   "H": 0
+  },
+  "off_n_known": 38,
+  "off_n_partial_unknown": 4,
+  "off_share": {
+   "W": 0.4211,
+   "B": 0.5,
+   "A": 0.0526,
+   "I": 0.0,
+   "H": 0.0263
+  },
+  "off_skew": {
+   "W": 0.69,
+   "B": 2.86,
+   "A": null,
+   "I": null,
+   "H": null
+  },
+  "off_n": {
+   "W": 16,
+   "B": 19,
+   "A": 2,
+   "I": 0,
+   "H": 1
+  },
+  "pop_W_share": 0.6092,
+  "pop_B_share": 0.1747,
+  "vict_W_share": 0.5385,
+  "vict_B_share": 0.4615,
+  "off_W_share": 0.4211,
+  "off_B_share": 0.5,
+  "pairs_n": 38,
+  "pairs_cross": 0.47368421052631576,
+  "exp_cross_pop": 0.5628918274093394,
+  "O_E_cross": 0.842,
+  "O_E_WW": 0.78,
+  "O_E_BB": 7.765,
+  "O_E_full": {
+   "BB": 7.76,
+   "WW": 0.78,
+   "WB": 2.47,
+   "BW": 1.24
+  }
+ },
+ "LB_robbery": {
+  "city": "Long Beach",
+  "group": "robbery",
+  "pop_share": {
+   "W": 0.6092,
+   "B": 0.1747,
+   "A": 0.1872,
+   "I": 0.0204,
+   "H": 0.0086
+  },
+  "vict_n_known": 963,
+  "vict_n_unknown": 475,
+  "vict_share": {
+   "W": 0.7477,
+   "B": 0.1578,
+   "A": 0.0883,
+   "I": 0.001,
+   "H": 0.0052
+  },
+  "vict_skew": {
+   "W": 1.23,
+   "B": 0.9,
+   "A": 0.47
+  },
+  "vict_n": {
+   "W": 720,
+   "B": 152,
+   "A": 85,
+   "I": 1,
+   "H": 5
+  },
+  "off_n_known": 1462,
+  "off_n_partial_unknown": 287,
+  "off_share": {
+   "W": 0.3988,
+   "B": 0.5793,
+   "A": 0.0157,
+   "I": 0.0014,
+   "H": 0.0048
+  },
+  "off_skew": {
+   "W": 0.65,
+   "B": 3.32,
+   "A": 0.08,
+   "I": null,
+   "H": null
+  },
+  "off_n": {
+   "W": 583,
+   "B": 847,
+   "A": 23,
+   "I": 2,
+   "H": 7
+  },
+  "pop_W_share": 0.6092,
+  "pop_B_share": 0.1747,
+  "vict_W_share": 0.7477,
+  "vict_B_share": 0.1578,
+  "off_W_share": 0.3988,
+  "off_B_share": 0.5793,
+  "pairs_n": 1462,
+  "pairs_cross": 0.551983584131327,
+  "exp_cross_pop": 0.5628918274093394,
+  "O_E_cross": 0.981,
+  "O_E_WW": 0.861,
+  "O_E_BB": 4.081,
+  "O_E_full": {
+   "AW": 0.21,
+   "WW": 0.86,
+   "BB": 4.08,
+   "WB": 3.84,
+   "WH": 0.79,
+   "AB": 1.36,
+   "BW": 0.5,
+   "WA": 0.1,
+   "AA": 0.1
+  }
+ },
+ "LB_agg_assault": {
+  "city": "Long Beach",
+  "group": "agg_assault",
+  "pop_share": {
+   "W": 0.6092,
+   "B": 0.1747,
+   "A": 0.1872,
+   "I": 0.0204,
+   "H": 0.0086
+  },
+  "vict_n_known": 3990,
+  "vict_n_unknown": 1575,
+  "vict_share": {
+   "W": 0.681,
+   "B": 0.2414,
+   "A": 0.0729,
+   "I": 0.0008,
+   "H": 0.004
+  },
+  "vict_skew": {
+   "W": 1.12,
+   "B": 1.38,
+   "A": 0.39,
+   "H": 0.47
+  },
+  "vict_n": {
+   "W": 2717,
+   "B": 963,
+   "A": 291,
+   "I": 3,
+   "H": 16
+  },
+  "off_n_known": 2532,
+  "off_n_partial_unknown": 882,
+  "off_share": {
+   "W": 0.5616,
+   "B": 0.41,
+   "A": 0.0233,
+   "I": 0.0012,
+   "H": 0.0039
+  },
+  "off_skew": {
+   "W": 0.92,
+   "B": 2.35,
+   "A": 0.12,
+   "I": null,
+   "H": 0.46
+  },
+  "off_n": {
+   "W": 1422,
+   "B": 1038,
+   "A": 59,
+   "I": 3,
+   "H": 10
+  },
+  "pop_W_share": 0.6092,
+  "pop_B_share": 0.1747,
+  "vict_W_share": 0.681,
+  "vict_B_share": 0.2414,
+  "off_W_share": 0.5616,
+  "off_B_share": 0.41,
+  "pairs_n": 2532,
+  "pairs_cross": 0.3246445497630332,
+  "exp_cross_pop": 0.5628918274093394,
+  "O_E_cross": 0.577,
+  "O_E_WW": 1.257,
+  "O_E_BB": 6.694,
+  "O_E_full": {
+   "WW": 1.26,
+   "WB": 1.77,
+   "AB": 0.5,
+   "BB": 6.69,
+   "BW": 0.66,
+   "WA": 0.14,
+   "AW": 0.2,
+   "BA": 0.11,
+   "AA": 0.1,
+   "WH": 0.38
   }
  }
 }

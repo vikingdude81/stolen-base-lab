@@ -17,7 +17,13 @@ from run_nibrs import load_state, CITY_AGENCY
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FBI = os.path.join(ROOT, 'data', 'fbi')
-CITY_GEO = {'TX': ('Austin', '48', '4805000'), 'IL': ('Chicago', '17', '1714000')}
+# (key, state, city display, ACS state FIPS, place GEOID suffix, NIBRS agency_id)
+CITIES = [
+    ('Austin', 'TX', 'Austin', '48', '4805000', '19756'),
+    ('Chicago', 'IL', 'Chicago', '17', '1714000', '5684'),
+    ('LA', 'CA', 'Los Angeles', '06', '0644000', '1206'),
+    ('LB', 'CA', 'Long Beach', '06', '0643000', '1205'),
+]
 # NIBRS 2024 two-digit race codes (98 = not reported, 99 = unknown)
 RACE4 = {'10': 'W', '20': 'B', '30': 'I', '40': 'A', '50': 'H'}
 RACES = 'WBAIH'
@@ -42,11 +48,12 @@ def pop_composition(st_fips, place_id):
 
 def main():
     out = {}
-    for st in ('TX', 'IL'):
-        name, st_fips, place_id = CITY_GEO[st]
+    state_cache = {}
+    for key, st, name, st_fips, place_id, ag in CITIES:
         pop = pop_composition(st_fips, place_id)
-        vict, offd, vgrp, rel = load_state(st)
-        ag = CITY_AGENCY[st]
+        if st not in state_cache:
+            state_cache[st] = load_state(st)
+        vict, offd, vgrp, rel = state_cache[st]
         for grp in ('homicide', 'robbery', 'agg_assault'):
             vrace, orace, pairs = Counter(), Counter(), Counter()
             v_unknown = o_unknown = v_tot = o_tot = 0
@@ -92,8 +99,8 @@ def main():
                 r['O_E_BB'] = round((pairs['BB']/pk)/(pop['share']['B']**2), 3)
                 r['O_E_full'] = {ab: round((pairs[ab]/pk)/(pop['share'][ab[0]]*pop['share'][ab[1]]), 2)
                                  for ab in pairs if pairs[ab] >= 5}
-            key = '%s_%s' % (st, grp)
-            out[key] = r
+            out_key = '%s_%s' % (key, grp)
+            out[out_key] = r
             print('== %s %s (vict n=%d unk=%d | off n=%d)' % (name, grp, vk, v_unknown, ok))
             for k in RACES:
                 print('   %-14s pop %6.2f%%  vict %6.2f%% (n=%-5d x%s)  off %6.2f%% (n=%-5d x%s)' % (

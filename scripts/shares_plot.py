@@ -15,10 +15,11 @@ i4 = json.load(open(os.path.join(ROOT, 'data', 'fbi', 'test_I4_results.json')))
 RACES = ['W', 'B', 'A', 'I', 'H']
 LBL = {'W': 'W', 'B': 'B', 'A': 'A', 'I': 'IA', 'H': 'HP'}
 
-fig, axes = plt.subplots(2, 3, figsize=(14, 9))
-for row, (st, city) in enumerate([('TX', 'Austin'), ('IL', 'Chicago')]):
+fig, axes = plt.subplots(4, 3, figsize=(14, 17))
+for row, (ckey, city) in enumerate([('Austin', 'Austin'), ('Chicago', 'Chicago'),
+                                    ('LA', 'Los Angeles'), ('LB', 'Long Beach')]):
     for col, grp in enumerate(['homicide', 'robbery', 'agg_assault']):
-        r = i4[f'{st}_{grp}']
+        r = i4[f'{ckey}_{grp}']
         ax = axes[row][col]
         mx = max([100*r['pop_share'][k] for k in RACES] +
                  [100*r['vict_share'][k] for k in RACES] +
