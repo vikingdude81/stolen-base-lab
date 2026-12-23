@@ -1,0 +1,113 @@
+{
+ "city": "Long Beach",
+ "year": 2024,
+ "pop_total": 458491,
+ "stops_total": 8286,
+ "rows": [
+  {
+   "race": "Hispanic/Latine",
+   "pop": 199087,
+   "pop_share": 43.42222639048531,
+   "stops": 3590,
+   "stop_share": 43.32609220371711,
+   "skew": 0.9977860603944236,
+   "search_rate": 15.73816155988858,
+   "hit_per_stop": 3.3147632311977717,
+   "hit_per_search": 21.061946902654867,
+   "detain_rate": 30.445682451253482,
+   "arrest_per_stop": 7.298050139275766
+  },
+  {
+   "race": "Black/African American",
+   "pop": 52644,
+   "pop_share": 11.482013823608314,
+   "stops": 1960,
+   "stop_share": 23.654356746319092,
+   "skew": 2.0601226500601375,
+   "search_rate": 22.857142857142858,
+   "hit_per_stop": 5.76530612244898,
+   "hit_per_search": 25.223214285714285,
+   "detain_rate": 37.704081632653065,
+   "arrest_per_stop": 11.53061224489796
+  },
+  {
+   "race": "White",
+   "pop": 124894,
+   "pop_share": 27.240229361099782,
+   "stops": 1629,
+   "stop_share": 19.659666908037654,
+   "skew": 0.7217144410726769,
+   "search_rate": 15.408225905463475,
+   "hit_per_stop": 3.1921424186617555,
+   "hit_per_search": 20.717131474103585,
+   "detain_rate": 27.74708410067526,
+   "arrest_per_stop": 6.752608962553714
+  },
+  {
+   "race": "Asian",
+   "pop": 57232,
+   "pop_share": 12.482687773587704,
+   "stops": 487,
+   "stop_share": 5.877383538498672,
+   "skew": 0.4708427900387536,
+   "search_rate": 7.392197125256674,
+   "hit_per_stop": 1.8480492813141685,
+   "hit_per_search": 25.0,
+   "detain_rate": 17.04312114989733,
+   "arrest_per_stop": 3.080082135523614
+  },
+  {
+   "race": "Two or More Races",
+   "pop": 18768,
+   "pop_share": 4.093428224327195,
+   "stops": 335,
+   "stop_share": 4.042964035722906,
+   "skew": 0.9876719009498246,
+   "search_rate": 8.955223880597014,
+   "hit_per_stop": 1.791044776119403,
+   "hit_per_search": 20.0,
+   "detain_rate": 15.522388059701493,
+   "arrest_per_stop": 4.776119402985074
+  },
+  {
+   "race": "Middle Eastern or South Asian",
+   "pop": 2282,
+   "pop_share": 0.4977196935163395,
+   "stops": 206,
+   "stop_share": 2.486121168235578,
+   "skew": 4.995022701776943,
+   "search_rate": 3.3980582524271843,
+   "hit_per_stop": 0.0,
+   "hit_per_search": 0.0,
+   "detain_rate": 6.310679611650485,
+   "arrest_per_stop": 2.912621359223301
+  },
+  {
+   "race": "Pacific Islander",
+   "pop": 2468,
+   "pop_share": 0.5382875563533417,
+   "stops": 64,
+   "stop_share": 0.7723871590634805,
+   "skew": 1.4348969244172378,
+   "search_rate": 23.4375,
+   "hit_per_stop": 1.5625,
+   "hit_per_search": 6.666666666666667,
+   "detain_rate": 31.25,
+   "arrest_per_stop": 12.5
+  },
+  {
+   "race": "Native American",
+   "pop": 1116,
+   "pop_share": 0.2434071770220135,
+   "stops": 15,
+   "stop_share": 0.18102824040550325,
+   "skew": 0.7437259764494587,
+   "search_rate": 13.333333333333334,
+   "hit_per_stop": 0.0,
+   "hit_per_search": 0.0,
+   "detain_rate": 26.666666666666668,
+   "arrest_per_stop": 13.333333333333334
+  }
+ ],
+ "note": "stops count persons present, not residents; ME/SA pop proxy = non-Hisp some-other-race"
+}

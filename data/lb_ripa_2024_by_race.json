@@ -1,0 +1,4 @@
+{
+  "error_code": "ODSQLSyntaxError",
+  "message": "ODSQL syntax exception: unexpected ( at position 47 in perceived_race_simplified,COUNT(*) as n,countif(was_searched='Yes') as searched,countif(did_consent_for_person_search=1) as consent,countif(num_contrabands_or_evidences>0) as hit,countif(stop_resulted_in_arrest='Yes') as arrest,countif(stop_type='Pedestrian') as ped. Clause(s) containing the error(s): select."
+}
