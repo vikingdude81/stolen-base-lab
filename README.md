@@ -1,0 +1,68 @@
+# stolen-base-lab
+
+**What "high-crime area" actually measures.** A public, reproducible test of the claim that per-resident crime-rate differences between neighborhood "shells" reveal differences in *populations* — using the stolen-base estimator (Sherman et al.) on police calls-for-service data.
+
+Result, in one line: **per-resident crime rates scale essentially one-for-one with measured presence (non-crime police demand), and the crime categories split into two exposure regimes — crowd-scaled volume crime vs presence-independent lethal/domestic crime — so per-capita "shell" contrasts mostly count bodies, not people.**
+
+Full explainer: [`WRITEUP.md`](WRITEUP.md) · Test definitions & caveats: [`METHOD.md`](METHOD.md)
+
+## Reproduce in 30 seconds
+
+```
+python scripts/run_tests.py        # stdlib only, runs from vendored data/
+python scripts/fetch_austin.py     # re-pull raw inputs from public APIs (keyless)
+```
+
+`run_tests.py` output reproduces every number below.
+
+## Headline results (Austin TX, calendar 2024, 648 census block groups, 1.08M residents)
+
+| Test | Result |
+|---|---|
+| A — crime-rate ~ stolen-base (log-log) | slope **1.02**, corr 0.92, R² **0.84** |
+| C — violent-rate ~ stolen-base | slope 0.99, R² 0.74 |
+| B — bottom→top quintile | crime 33.8x vs stolen-base 16.9x |
+| H — race controlled | with presence+income in model, composition coefficients ≈ 0.01/ppt; residual lives only in interpersonal-violence categories |
+| D — presence-median split | crime 5.3x, violent 5.2x, **presence 5.5x** — ratios identical |
+| E — block-group × hour cells (n=12,921) | slope 0.86 |
+| F — per-BG night/day crime ~ night/day service | slope 0.53 (honest residual: consumption) |
+| G — per-category slopes | Theft **1.01** · Simple assault **1.01** · Auto theft 0.91 · Robbery 0.76 — vs Arson 0.10 · Weapons **0.19** · Child abuse 0.31 · **Homicide 0.06** · Prostitution 0.00 |
+
+TEST G is the crux: the categories that dominate scary per-capita headlines scale with crowds; the lethal and domestic categories do not move with crowds at all. They are a separate, place-bound phenomenon — real, but a different object than the volume-crime rates shell charts quote.
+
+Citywide, crime calls per non-crime service call is **flat across all 24 hours** (0.17–0.25, 1.3x peak at 2 a.m.): risk per encounter barely varies — encounters move around.
+
+## Figures
+
+![category regimes](figures/category_regimes.png)
+![presence scaling scatter](figures/stolen_base_test.png)
+
+## Layout
+
+```
+data/     austin_cfs_2024.json   grouped CAD: block group x category x count (2024)
+          austin_hourly.json     block group x hour, crime & service
+          austin_bg_test.json    assembled BG table (pop, crime, stolen base, violent)
+          austin_bg_attrs.json   ACS income + land area per BG
+          austin_bg_shells.json  BG table + shell classification
+METHOD.md       exact categories, endpoints, test definitions, caveats
+WRITEUP.md      publishable explainer of the whole result
+THREAD.md       X thread version
+scripts/  run_tests.py           reproduce all tests from data/ (stdlib)
+          fetch_austin.py        re-fetch raw inputs (public keyless APIs)
+          sb_plot.py regime_plot.py   figures
+```
+
+## Data sources (public, no keys, no FOIA)
+
+- Austin APD 911 Calls for Service 2023–2026 — data.austintexas.gov Socrata `e687-fx2y`
+- ACS 2023 5-yr B01003/B19013 by block group — Census keyless table API
+- Austin census-block-group boundaries (`dwa9-qvcr`) for land area
+
+## Honest limits
+
+One mid-size metro, one year; call-coded not adjudicated; service calls proxy police-visible activity (sleeping residents are invisible to the stolen base, which if anything *weakens* the presence story); pseudo-counts and floors documented in METHOD.md; Austin's own shell spread is small — full extreme-shell replication (Rust Belt metros, victim-residence flow matrices, LEHD daytime validation) is in progress.
+
+## License
+
+Code and data: CC0 (public domain). Findings are reproducible from `data/` with zero dependencies beyond Python 3.
