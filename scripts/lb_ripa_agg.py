@@ -6,7 +6,13 @@ for r in rows:
     a = agg[k]; a['n'] += 1
     if r['was_searched'] == 'Yes': a['searched'] += 1
     if r['did_consent_for_person_search'] == 1: a['consent_person'] += 1
-    if int(r['num_contrabands_or_evidences'] or 0) > 0: a['contraband'] += 1
+    if int(r['num_contrabands_or_evidences'] or 0) > 0:
+        a['contraband'] += 1
+        # ERRATUM 2026-12-23 (external review): evidence-positive stops without a
+        # recorded search (24% of all evidence hits) must not sit in the
+        # per-search yield numerator. Keep the joint counter separately.
+        if r['was_searched'] == 'Yes': a['search_evidence'] += 1
+        else: a['evidence_no_search'] += 1
     if r['stop_resulted_in_arrest'] == 'Yes': a['arrest'] += 1
     if r['was_detained'] == 'Yes': a['detained'] += 1
     if r['stop_type'] == 'Pedestrian': a['ped'] += 1

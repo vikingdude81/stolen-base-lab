@@ -51,11 +51,17 @@ def main():
         srch = a.get('searched', 0); contra = a.get('contraband', 0)
         sr = 100.0 * srch / n if n else 0
         hr = 100.0 * contra / n if n else 0
-        hs = 100.0 * contra / srch if srch else 0
+        # ERRATUM 2026-12-23: yield must be P(evidence | searched) = joint/searched.
+        # Old code divided ALL evidence-positive stops by searched (inflating yield,
+        # esp. White/Hispanic; the parity finding was an artifact).
+        joint = a.get('search_evidence', 0)
+        hs = 100.0 * joint / srch if srch else 0
+        evns = a.get('evidence_no_search', 0)
         det = 100.0 * a.get('detained', 0) / n if n else 0
         out.append({'race': k, 'pop': pop[k], 'pop_share': ps, 'stops': n,
                     'stop_share': ss, 'skew': ss / ps if ps else None,
                     'search_rate': sr, 'hit_per_stop': hr, 'hit_per_search': hs,
+                    'evidence_no_search': evns,
                     'detain_rate': det,
                     'arrest_per_stop': 100.0 * a.get('arrest', 0) / n if n else 0})
         print('%-32s %7.1f%% %6.1f%% %6.2fx %6.1f  | %6.1f %6.1f %8.1f' % (

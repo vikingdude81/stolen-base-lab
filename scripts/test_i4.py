@@ -57,6 +57,9 @@ def main():
         for grp in ('homicide', 'robbery', 'agg_assault'):
             vrace, orace, pairs = Counter(), Counter(), Counter()
             v_unknown = o_unknown = v_tot = o_tot = 0
+            off_unique = {}  # ERRATUM fix 2026-12-23: unique offender endpoints,
+            # not one count per victim-link (multi-victim offenders were
+            # double-weighted), and NOT conditioned on victim-race availability.
             for vid, gs in vgrp.items():
                 if grp not in gs: continue
                 vr, _, agency = vict[vid]
@@ -66,6 +69,8 @@ def main():
                 else: v_unknown += 1
                 for oid, _ in rel.get(vid, []):
                     o = offd.get(oid, '0')
+                    if o in RACE4:
+                        off_unique.setdefault(oid, RACE4[o])
                     if o in RACE4 and vr in RACE4:
                         orace[RACE4[o]] += 1
                         pairs[RACE4[vr] + RACE4[o]] += 1
@@ -73,16 +78,20 @@ def main():
                         o_unknown += 1
             vk = sum(vrace[r] for r in RACES); ok = sum(orace[r] for r in RACES)
             if vk == 0: continue
+            ouc = Counter(off_unique.values()); ouk = sum(ouc.values())
             r = {'city': name, 'group': grp,
                  'pop_share': {k: round(pop['share'][k], 4) for k in RACES},
                  'vict_n_known': vk, 'vict_n_unknown': v_unknown,
                  'vict_share': {k: round(vrace[k]/vk, 4) for k in RACES},
                  'vict_skew': {k: round((vrace[k]/vk)/pop['share'][k], 2) for k in RACES if vrace[k] >= 10},
                  'vict_n': {k: vrace[k] for k in RACES},
-                 'off_n_known': ok, 'off_n_partial_unknown': o_unknown,
-                 'off_share': {k: round(orace[k]/ok, 4) if ok else None for k in RACES},
-                 'off_skew': {k: round((orace[k]/ok)/pop['share'][k], 2) if ok and orace[k] >= 10 else None for k in RACES},
-                 'off_n': {k: orace[k] for k in RACES}}
+                 'off_link_n_known': ok, 'off_n_partial_unknown': o_unknown,
+                 # link-endpoint marginal (victim-linked; multi-victim duplication):
+                 'off_link_share': {k: round(orace[k]/ok, 4) if ok else None for k in RACES},
+                 'off_share': {k: round(ouc[k]/ouk, 4) if ouk else None for k in RACES},
+                 'off_n': {k: ouc[k] for k in RACES},
+                 'off_n_known_unique': ouk,
+                 'off_skew': {k: round((ouc[k]/ouk)/pop['share'][k], 2) if ouk and ouc[k] >= 10 else None for k in RACES}}
             # backward-compat W/B keys
             r['pop_W_share'] = r['pop_share']['W']; r['pop_B_share'] = r['pop_share']['B']
             r['vict_W_share'] = r['vict_share']['W']; r['vict_B_share'] = r['vict_share']['B']
@@ -99,6 +108,18 @@ def main():
                 r['O_E_BB'] = round((pairs['BB']/pk)/(pop['share']['B']**2), 3)
                 r['O_E_full'] = {ab: round((pairs[ab]/pk)/(pop['share'][ab[0]]*pop['share'][ab[1]]), 2)
                                  for ab in pairs if pairs[ab] >= 5}
+                # W/B-only pairs vs expectation CONDITIONAL on the pair being W or B
+                # (unrestricted-population expectation inflates O/E on a restricted
+                # denominator — external review 2026-12-23).
+                wb_n = pairs['WW']+pairs['WB']+pairs['BW']+pairs['BB']
+                if wb_n:
+                    sW, sB = pop['share']['W'], pop['share']['B']
+                    exp_wb = 2*sW*sB/(sW+sB)**2
+                    obs_wb = (pairs['WB']+pairs['BW'])/wb_n
+                    r['wb_pairs_n'] = wb_n
+                    r['obs_cross_wb'] = round(obs_wb, 3)
+                    r['exp_cross_wb_cond'] = round(exp_wb, 3)
+                    r['O_E_cross_WB'] = round(obs_wb/exp_wb, 3)
             out_key = '%s_%s' % (key, grp)
             out[out_key] = r
             print('== %s %s (vict n=%d unk=%d | off n=%d)' % (name, grp, vk, v_unknown, ok))

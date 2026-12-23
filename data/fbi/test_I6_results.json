@@ -22,7 +22,18 @@
    "cfA_seized": 86,
    "cfB_stops": 3590,
    "cfB_arrests": 262,
-   "cfB_seized": 119
+   "cfB_seized": 119,
+   "stops_traffic": 2849,
+   "stops_nt": 741,
+   "cfA2_arrests_trafficfirst": 247,
+   "cfB2_arrests_trafficonly": 262,
+   "cfA_marginal_yield_ksweep": {
+    "k0.00": 262,
+    "k0.25": 244,
+    "k0.50": 226,
+    "k0.75": 208,
+    "k1.00": 190
+   }
   },
   {
    "race": "Black",
@@ -43,7 +54,18 @@
    "cfA_seized": 40,
    "cfB_stops": 1960,
    "cfB_arrests": 226,
-   "cfB_seized": 113
+   "cfB_seized": 113,
+   "stops_traffic": 1395,
+   "stops_nt": 565,
+   "cfA2_arrests_trafficfirst": 196,
+   "cfB2_arrests_trafficonly": 226,
+   "cfA_marginal_yield_ksweep": {
+    "k0.00": 226,
+    "k0.25": 189,
+    "k0.50": 153,
+    "k0.75": 116,
+    "k1.00": 79
+   }
   },
   {
    "race": "White",
@@ -64,7 +86,18 @@
    "cfA_seized": 52,
    "cfB_stops": 4650,
    "cfB_arrests": 314,
-   "cfB_seized": 148
+   "cfB_seized": 148,
+   "stops_traffic": 1181,
+   "stops_nt": 448,
+   "cfA2_arrests_trafficfirst": 110,
+   "cfB2_arrests_trafficonly": 143,
+   "cfA_marginal_yield_ksweep": {
+    "k0.00": 110,
+    "k0.25": 110,
+    "k0.50": 110,
+    "k0.75": 110,
+    "k1.00": 110
+   }
   },
   {
    "race": "Asian",
@@ -85,7 +118,18 @@
    "cfA_seized": 14,
    "cfB_stops": 487,
    "cfB_arrests": 15,
-   "cfB_seized": 9
+   "cfB_seized": 9,
+   "stops_traffic": 424,
+   "stops_nt": 63,
+   "cfA2_arrests_trafficfirst": 17,
+   "cfB2_arrests_trafficonly": 15,
+   "cfA_marginal_yield_ksweep": {
+    "k0.00": 15,
+    "k0.25": 15,
+    "k0.50": 15,
+    "k0.75": 15,
+    "k1.00": 15
+   }
   },
   {
    "race": "Two+",
@@ -106,7 +150,18 @@
    "cfA_seized": 4,
    "cfB_stops": 335,
    "cfB_arrests": 16,
-   "cfB_seized": 6
+   "cfB_seized": 6,
+   "stops_traffic": 306,
+   "stops_nt": 29,
+   "cfA2_arrests_trafficfirst": 15,
+   "cfB2_arrests_trafficonly": 16,
+   "cfA_marginal_yield_ksweep": {
+    "k0.00": 16,
+    "k0.25": 15,
+    "k0.50": 14,
+    "k0.75": 13,
+    "k1.00": 12
+   }
   }
  ],
  "totals_main5": {

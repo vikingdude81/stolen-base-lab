@@ -11,8 +11,10 @@
   "arrest": 262,
   "reason:probable cause to arrest or search": 107,
   "contraband": 119,
+  "search_evidence": 82,
   "reason:probable cause to take into custody under welfare and institutions code section 5150": 63,
   "reason:known to be on parole / probation / prcs / mandatory supervision": 34,
+  "evidence_no_search": 37,
   "reason:investigation to determine whether the person was truant": 20,
   "reason:knowledge of outstanding arrest warrant/wanted person": 16
  },
@@ -29,9 +31,11 @@
   "reason:consensual encounter resulting in a search": 14,
   "reason:reasonable suspicion": 289,
   "contraband": 52,
+  "search_evidence": 34,
   "reason:known to be on parole / probation / prcs / mandatory supervision": 8,
   "reason:investigation to determine whether the person was truant": 14,
-  "reason:knowledge of outstanding arrest warrant/wanted person": 21
+  "reason:knowledge of outstanding arrest warrant/wanted person": 21,
+  "evidence_no_search": 18
  },
  "Black/African American": {
   "n": 1960,
@@ -44,10 +48,12 @@
   "searched": 448,
   "reason:reasonable suspicion": 352,
   "contraband": 113,
+  "search_evidence": 98,
   "arrest": 226,
   "reason:probable cause to arrest or search": 87,
   "reason:known to be on parole / probation / prcs / mandatory supervision": 16,
   "reason:knowledge of outstanding arrest warrant/wanted person": 15,
+  "evidence_no_search": 15,
   "reason:consensual encounter resulting in a search": 17
  },
  "Two or More Races": {
@@ -61,6 +67,7 @@
   "reason:reasonable suspicion": 12,
   "reason:probable cause to arrest or search": 9,
   "contraband": 6,
+  "search_evidence": 6,
   "reason:knowledge of outstanding arrest warrant/wanted person": 1,
   "reason:probable cause to take into custody under welfare and institutions code section 5150": 4,
   "reason:known to be on parole / probation / prcs / mandatory supervision": 1,
@@ -77,8 +84,10 @@
   "reason:reasonable suspicion": 37,
   "searched": 36,
   "contraband": 9,
+  "search_evidence": 7,
   "reason:probable cause to arrest or search": 8,
-  "reason:consensual encounter resulting in a search": 4
+  "reason:consensual encounter resulting in a search": 4,
+  "evidence_no_search": 2
  },
  "Middle Eastern or South Asian": {
   "n": 206,
@@ -104,7 +113,8 @@
   "arrest": 8,
   "reason:probable cause to arrest or search": 2,
   "reason:knowledge of outstanding arrest warrant/wanted person": 1,
-  "contraband": 1
+  "contraband": 1,
+  "search_evidence": 1
  },
  "Native American": {
   "n": 15,

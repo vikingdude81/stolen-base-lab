@@ -13,7 +13,8 @@
    "skew": 0.9977860603944236,
    "search_rate": 15.73816155988858,
    "hit_per_stop": 3.3147632311977717,
-   "hit_per_search": 21.061946902654867,
+   "hit_per_search": 14.513274336283185,
+   "evidence_no_search": 37,
    "detain_rate": 30.445682451253482,
    "arrest_per_stop": 7.298050139275766
   },
@@ -26,7 +27,8 @@
    "skew": 2.0601226500601375,
    "search_rate": 22.857142857142858,
    "hit_per_stop": 5.76530612244898,
-   "hit_per_search": 25.223214285714285,
+   "hit_per_search": 21.875,
+   "evidence_no_search": 15,
    "detain_rate": 37.704081632653065,
    "arrest_per_stop": 11.53061224489796
   },
@@ -39,7 +41,8 @@
    "skew": 0.7217144410726769,
    "search_rate": 15.408225905463475,
    "hit_per_stop": 3.1921424186617555,
-   "hit_per_search": 20.717131474103585,
+   "hit_per_search": 13.54581673306773,
+   "evidence_no_search": 18,
    "detain_rate": 27.74708410067526,
    "arrest_per_stop": 6.752608962553714
   },
@@ -52,7 +55,8 @@
    "skew": 0.4708427900387536,
    "search_rate": 7.392197125256674,
    "hit_per_stop": 1.8480492813141685,
-   "hit_per_search": 25.0,
+   "hit_per_search": 19.444444444444443,
+   "evidence_no_search": 2,
    "detain_rate": 17.04312114989733,
    "arrest_per_stop": 3.080082135523614
   },
@@ -66,6 +70,7 @@
    "search_rate": 8.955223880597014,
    "hit_per_stop": 1.791044776119403,
    "hit_per_search": 20.0,
+   "evidence_no_search": 0,
    "detain_rate": 15.522388059701493,
    "arrest_per_stop": 4.776119402985074
   },
@@ -79,6 +84,7 @@
    "search_rate": 3.3980582524271843,
    "hit_per_stop": 0.0,
    "hit_per_search": 0.0,
+   "evidence_no_search": 0,
    "detain_rate": 6.310679611650485,
    "arrest_per_stop": 2.912621359223301
   },
@@ -92,6 +98,7 @@
    "search_rate": 23.4375,
    "hit_per_stop": 1.5625,
    "hit_per_search": 6.666666666666667,
+   "evidence_no_search": 0,
    "detain_rate": 31.25,
    "arrest_per_stop": 12.5
   },
@@ -105,6 +112,7 @@
    "search_rate": 13.333333333333334,
    "hit_per_stop": 0.0,
    "hit_per_search": 0.0,
+   "evidence_no_search": 0,
    "detain_rate": 26.666666666666668,
    "arrest_per_stop": 13.333333333333334
   }

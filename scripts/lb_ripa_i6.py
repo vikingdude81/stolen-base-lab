@@ -51,6 +51,7 @@ def reason_cat(r):
 
 agg = collections.defaultdict(lambda: dict(
     stops=0, searched=0, seized=0, arrests=0, detained=0,
+    stops_traffic=0, stops_nt=0,
     arr_traffic=0, arr_rs=0, arr_pc=0, arr_other=0,
     traffic_arr_seized=0, dur=0.0))
 for x in rows:
@@ -62,9 +63,11 @@ for x in rows:
     if searched: a['searched'] += 1
     if seized: a['seized'] += 1
     if x['was_detained'] == 'Yes': a['detained'] += 1
+    cat = reason_cat(x['all_reason_for_stop'])
+    a['stops_traffic' if cat == 'traffic' else 'stops_nt'] += 1
     if arrested:
         a['arrests'] += 1
-        c = reason_cat(x['all_reason_for_stop'])
+        c = cat
         a[{'traffic': 'arr_traffic', 'reas_susp': 'arr_rs',
            'prob_cause': 'arr_pc', 'custodial_other': 'arr_other'}[c]] += 1
         if c == 'traffic' and searched and seized:
@@ -81,6 +84,28 @@ tot_seiz = sum(agg[r]['seized'] for r in agg)
 
 rate = {r: agg[r]['stops'] / pop[r] for r in MAIN}
 w_rate, b_rate = rate['White'], rate['Black']
+
+def sensitivity(a, cf_a_stops, cf_b_stops):
+    """Sensitivity per external review 2026-12-23: the counterfactual arrest
+    effect depends on WHICH stops are removed/added, not just the volume."""
+    arr_nt = a['arr_rs'] + a['arr_pc'] + a['arr_other']
+    # CF-A2: traffic-first reduction — non-traffic (active-crime) contacts kept.
+    tgt = cf_a_stops
+    keep_nt = min(a['stops_nt'], tgt)
+    rem = tgt - keep_nt
+    cfA2 = (arr_nt * (keep_nt / a['stops_nt'] if a['stops_nt'] else 0)
+            + a['arr_traffic'] * (rem / a['stops_traffic'] if a['stops_traffic'] else 0))
+    # CF-B2: White expansion is all NEW traffic stops (observed traffic arr rate).
+    cfB2 = (a['arrests'] + (cf_b_stops - a['stops'])
+            * (a['arr_traffic'] / a['stops_traffic'] if a['stops_traffic'] else 0))
+    # k-sweep: arrest yield of the marginal removed contact, relative to group average.
+    removed = max(0, a['stops'] - cf_a_stops)
+    ar = a['arrests'] / a['stops'] if a['stops'] else 0
+    ksweep = {f'k{k:.2f}': round(a['arrests'] - removed * k * ar)
+              for k in (0.0, 0.25, 0.50, 0.75, 1.00)}
+    return dict(cfA2_arrests_trafficfirst=round(cfA2),
+                cfB2_arrests_trafficonly=round(cfB2),
+                cfA_marginal_yield_ksweep=ksweep)
 
 res = []
 for r in MAIN:
@@ -99,6 +124,8 @@ for r in MAIN:
         cfA_seized=round(a['seized'] / a['stops'] * cf_a_stops),
         cfB_stops=round(cf_b_stops), cfB_arrests=round(a['arrests'] / a['stops'] * cf_b_stops),
         cfB_seized=round(a['seized'] / a['stops'] * cf_b_stops),
+        stops_traffic=a['stops_traffic'], stops_nt=a['stops_nt'],
+        **sensitivity(a, cf_a_stops, cf_b_stops),
     )
     res.append(e)
 
@@ -138,5 +165,11 @@ print(f"  total stops {s['stops']} -> {s['cfB_stops']}, arrests {s['arrests']} -
 wb = next(e for e in res if e['race'] == 'White')
 print(f"  White: stops {wb['stops']} -> {wb['cfB_stops']}, arrests {wb['arrests']} -> {wb['cfB_arrests']}, "
       f"seized {wb['seized']} -> {wb['cfB_seized']}")
+print()
+print('SENSITIVITY (which stops change matters — policy effect is NOT identified):')
+for e in res:
+    if e['race'] in ('Black', 'White'):
+        print(f"  {e['race']}: CF-A proportional {e['cfA_arrests']} | CF-A2 traffic-first {e['cfA2_arrests_trafficfirst']}"
+              f" | CF-B2 traffic-only-White {e['cfB2_arrests_trafficonly']} | ksweep {e['cfA_marginal_yield_ksweep']}")
 print()
 print(f"saved -> {OUT}")

@@ -24,12 +24,19 @@ from collections import defaultdict, Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FBI = os.path.join(ROOT, 'data', 'fbi')
 
-HOMICIDE = {'09A', '09B'}
-AGG_ASSAULT = {'220', '13A'}
+# Offense mappings corrected per external review 2026-12-23 (FBI NIBRS manual):
+# 09A murder/nonnegligent manslaughter; 09B negligent manslaughter EXCLUDED from
+# primary homicide; 220 = Burglary/Breaking-or-Entering (was wrongly in
+# agg_assault); 23C = Shoplifting (theft, NOT burglary); 11D criminal sexual
+# contact added to SEX; 360 failure-to-register excluded from SEX.
+HOMICIDE = {'09A'}
+NEGL_MANSLAUGHTER = {'09B'}
+AGG_ASSAULT = {'13A'}
 SIMPLE_ASSAULT = {'13B'}
 ROBBERY = {'120'}
-SEX = {'11A', '11B', '11C', '360'}
-BURGLARY = {'23C'}
+SEX = {'11A', '11B', '11C', '11D'}
+BURGLARY = {'220'}
+LARCENY_SHOP = {'23C'}
 CITY_AGENCY = {'TX': '19756', 'IL': '5684'}  # Austin PD, Chicago PD
 CITY_NAME = {'TX': 'Austin PD', 'IL': 'Chicago PD'}
 RACE = {'10': 'W', '20': 'B'}  # NIBRS 2024 two-digit codes
@@ -43,6 +50,7 @@ def offense_group(code):
     if code in ROBBERY: return 'robbery'
     if code in SEX: return 'sex_offense'
     if code in BURGLARY: return 'burglary'
+    if code in LARCENY_SHOP: return 'larceny_shoplifting'
     return None
 
 def load_state(st):
@@ -90,9 +98,14 @@ def test_i2(vict, vgrp):
     out = {}
     for g, c in sorted(acc.items()):
         known = c['R'] + c['N'] + c['O']
-        out[g] = {'total': sum(c.values()), 'resident': c['R'], 'nonresident': c['N'],
+        tot = sum(c.values())
+        out[g] = {'total': tot, 'resident': c['R'], 'nonresident': c['N'],
                   'outside_us': c['O'], 'unknown': c['U'],
-                  'pct_nonresident_of_known': round(100.0 * (c['N'] + c['O']) / max(1, known), 2)}
+                  # complete-case pct (NOT a bound):
+                  'pct_nonresident_of_known': round(100.0 * (c['N'] + c['O']) / max(1, known), 2),
+                  # assumption-free bounds over ALL victims (unknowns at each extreme):
+                  'lb_pct_nonres': round(100.0 * (c['N'] + c['O']) / max(1, tot), 2),
+                  'ub_pct_nonres': round(100.0 * (c['N'] + c['O'] + c['U']) / max(1, tot), 2)}
     return out
 
 def test_i1(vict, offd, vgrp, rel):
