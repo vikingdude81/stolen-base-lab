@@ -148,7 +148,9 @@ def test_i3(vict, vgrp, rel):
         tot = sum(c.values())
         known = tot - c['stranger'] - c['unknown_rel']
         out[g] = {'pairs': tot, 'stranger_pct': round(100.0 * c['stranger'] / tot, 1),
-                  'known_pct_of_known_rel': round(100.0 * known / max(1, tot - c['unknown_rel']), 1)}
+                  'known_pct_of_known_rel': round(100.0 * known / max(1, tot - c['unknown_rel']), 1),
+                  'known_pct_all': round(100.0 * known / tot, 1),
+                  'unknown_pct_all': round(100.0 * c['unknown_rel'] / tot, 1)}
     return out
 
 def main():

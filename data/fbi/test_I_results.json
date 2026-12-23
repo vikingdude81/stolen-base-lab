@@ -141,22 +141,30 @@
    "agg_assault": {
     "pairs": 132564,
     "stranger_pct": 23.7,
-    "known_pct_of_known_rel": 66.6
+    "known_pct_of_known_rel": 66.6,
+    "known_pct_all": 47.2,
+    "unknown_pct_all": 29.0
    },
    "homicide": {
     "pairs": 2327,
     "stranger_pct": 17.3,
-    "known_pct_of_known_rel": 73.8
+    "known_pct_of_known_rel": 73.8,
+    "known_pct_all": 48.7,
+    "unknown_pct_all": 34.0
    },
    "robbery": {
     "pairs": 36011,
     "stranger_pct": 51.2,
-    "known_pct_of_known_rel": 21.5
+    "known_pct_of_known_rel": 21.5,
+    "known_pct_all": 14.0,
+    "unknown_pct_all": 34.8
    },
    "simple_assault": {
     "pairs": 320638,
     "stranger_pct": 10.5,
-    "known_pct_of_known_rel": 88.3
+    "known_pct_of_known_rel": 88.3,
+    "known_pct_all": 79.6,
+    "unknown_pct_all": 9.9
    }
   },
   "I2_city": {
@@ -299,22 +307,30 @@
    "agg_assault": {
     "pairs": 4946,
     "stranger_pct": 35.2,
-    "known_pct_of_known_rel": 53.1
+    "known_pct_of_known_rel": 53.1,
+    "known_pct_all": 39.9,
+    "unknown_pct_all": 24.9
    },
    "homicide": {
     "pairs": 124,
     "stranger_pct": 21.8,
-    "known_pct_of_known_rel": 66.2
+    "known_pct_of_known_rel": 66.2,
+    "known_pct_all": 42.7,
+    "unknown_pct_all": 35.5
    },
    "robbery": {
     "pairs": 1505,
     "stranger_pct": 65.6,
-    "known_pct_of_known_rel": 13.1
+    "known_pct_of_known_rel": 13.1,
+    "known_pct_all": 9.9,
+    "unknown_pct_all": 24.5
    },
    "simple_assault": {
     "pairs": 10776,
     "stranger_pct": 22.9,
-    "known_pct_of_known_rel": 74.2
+    "known_pct_of_known_rel": 74.2,
+    "known_pct_all": 65.9,
+    "unknown_pct_all": 11.2
    }
   }
  },
@@ -460,22 +476,30 @@
    "agg_assault": {
     "pairs": 33795,
     "stranger_pct": 25.5,
-    "known_pct_of_known_rel": 61.8
+    "known_pct_of_known_rel": 61.8,
+    "known_pct_all": 41.3,
+    "unknown_pct_all": 33.1
    },
    "homicide": {
     "pairs": 716,
     "stranger_pct": 22.2,
-    "known_pct_of_known_rel": 59.6
+    "known_pct_of_known_rel": 59.6,
+    "known_pct_all": 32.8,
+    "unknown_pct_all": 45.0
    },
    "robbery": {
     "pairs": 20927,
     "stranger_pct": 66.3,
-    "known_pct_of_known_rel": 9.9
+    "known_pct_of_known_rel": 9.9,
+    "known_pct_all": 7.3,
+    "unknown_pct_all": 26.4
    },
    "simple_assault": {
     "pairs": 165795,
     "stranger_pct": 19.4,
-    "known_pct_of_known_rel": 78.8
+    "known_pct_of_known_rel": 78.8,
+    "known_pct_all": 72.1,
+    "unknown_pct_all": 8.5
    }
   },
   "I2_city": {
@@ -618,22 +642,30 @@
    "agg_assault": {
     "pairs": 7224,
     "stranger_pct": 46.4,
-    "known_pct_of_known_rel": 35.8
+    "known_pct_of_known_rel": 35.8,
+    "known_pct_all": 25.9,
+    "unknown_pct_all": 27.7
    },
    "homicide": {
     "pairs": 345,
     "stranger_pct": 24.6,
-    "known_pct_of_known_rel": 38.0
+    "known_pct_of_known_rel": 38.0,
+    "known_pct_all": 15.1,
+    "unknown_pct_all": 60.3
    },
    "robbery": {
     "pairs": 17546,
     "stranger_pct": 71.8,
-    "known_pct_of_known_rel": 5.7
+    "known_pct_of_known_rel": 5.7,
+    "known_pct_all": 4.3,
+    "unknown_pct_all": 23.9
    },
    "simple_assault": {
     "pairs": 72497,
     "stranger_pct": 32.9,
-    "known_pct_of_known_rel": 63.9
+    "known_pct_of_known_rel": 63.9,
+    "known_pct_all": 58.2,
+    "unknown_pct_all": 8.8
    }
   }
  }
