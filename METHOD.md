@@ -128,3 +128,19 @@ Question (from thread): are the I4 involvement skews an artifact of over-policin
 **Honest limits:** RIPA race is officer-perceived, self-reported ACS is not; ACS 2023 changed race reporting (alone shares down, Two+ up); LB homicide NIBRS cells n=38; one city pilot; stops ≠ per-capita stop *rate* (denominator = residents not present persons).
 
 **Net effect on the rebuttal:** over-policing is real and measurable in LB (finding 2), and it contaminates the known-offender race marginals that shell-denominator charts silently rely on (finding 1) — but it does not rescue the per-resident framing: the enforcement counts themselves leak residents-vs-present (finding 3). The two critiques compose rather than cancel: crime data reflects who is stopped, and stop data reflects who is there.
+
+### TEST I6 — over-policing counterfactuals (`scripts/lb_ripa_i6.py`, 2026-12-23)
+
+Question: if Black people were stopped at the same per-capita rate as White (or vice versa), how much do the recorded-crime numbers actually move?
+
+Per-capita stop rates (residents): White 13.0/1k, Black 37.2/1k → **2.85x contact-rate gap** (larger than the 2.06x stop-share skew once population share is the denominator).
+
+**CF-A (everyone at White stop rate):** city-wide stops −26%; Black stops 1,960→687, Black stop-arrests 226→79 (−65%), Black contraband seizures 113→40. Asian contact rises (487→746; Asians are the most under-stopped group relative to their 25% search yield).
+**CF-B (White at Black rate, mirror):** White stops 1,629→4,650, White stop-arrests 110→314, White seizures 52→148 — "White crime" more than triples at the contact stage with zero change in behavior.
+
+**Answer to "does it drive anything?" — decomposed:**
+1. **Contact-stage ledger: yes, hugely.** Possession/seizure records are allocation of contact, not discovery of difference: per-search hit rates are near-equal (21–25%) so moving contact moves records ~1:1 and total seizures barely change (299→196 in CF-A because contact shrinks, not because yield differs). Equal-yield + skewed-contact = the over-policing signature.
+2. **Violent-crime marginals: no.** Traffic-violation-reason arrests are only 15% of stop-arrests (33/226 Black) and only half of those involved a seizure; these are possession/traffic/warrant records, not robbery/assault offender records. NIBRS LB known-offender Black shares (robbery 58%, agg assault 41%, homicide 50%) sit FAR above the Black stop share (23.7%): the stop pipeline cannot manufacture the violent-offender marginals. They are conditioned on investigation clearance, which stop data does not touch.
+3. So the two contested numbers answer differently: **drug/possession crime rates are substantially an enforcement-allocation artifact; violent-offender race marginals are not** (still contaminated by clearance, not by stop volume).
+
+**Caveats:** CF holds conditional-on-stop behavior fixed — over-policed contacts are on average lower-suspicion, so CF-A arrest drop is an upper bound on true reduction. I5 skews use ACS-2023 B03002 non-Hispanic base (Black 11.5%); I4 uses 2020-census single-race base (17.5%) — share-vs-share comparisons above are base-consistent, skew-vs-skew across tests are not. Georgia: **no public stop data exists** — the 2021 End Racial Profiling Act (O.C.G.A. 35-11) requires collection to the AG with annual reports, but no agency-level dataset has ever been published (checked AG site, GBJS, GBI, Atlanta OCOA — all dead ends); GA-2024 NIBRS remains usable for I4-style tests only.
