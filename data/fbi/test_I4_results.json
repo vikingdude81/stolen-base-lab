@@ -2,121 +2,461 @@
  "TX_homicide": {
   "city": "Austin",
   "group": "homicide",
-  "pop_W_share": 0.599,
-  "pop_B_share": 0.0751,
-  "vict_n_known": 70,
-  "vict_W_share": 0.8,
-  "vict_B_share": 0.2,
-  "off_n_known": 116,
-  "off_W_share": 0.6638,
-  "off_B_share": 0.3362,
-  "pairs_n": 116,
-  "pairs_WW": 63,
-  "pairs_BB": 22,
-  "pairs_cross": 0.2672413793103448,
-  "exp_cross_pop": 0.08996860506125232,
-  "O_E_cross": 2.97,
-  "O_E_WW": 1.513,
-  "O_E_BB": 33.632
+  "pop_share": {
+   "W": 0.7799,
+   "B": 0.0978,
+   "A": 0.1124,
+   "I": 0.0091,
+   "H": 0.0008
+  },
+  "vict_n_known": 71,
+  "vict_n_unknown": 0,
+  "vict_share": {
+   "W": 0.7887,
+   "B": 0.1972,
+   "A": 0.0141,
+   "I": 0.0,
+   "H": 0.0
+  },
+  "vict_skew": {
+   "W": 1.01,
+   "B": 2.02
+  },
+  "vict_n": {
+   "W": 56,
+   "B": 14,
+   "A": 1,
+   "I": 0,
+   "H": 0
+  },
+  "off_n_known": 118,
+  "off_n_partial_unknown": 6,
+  "off_share": {
+   "W": 0.6525,
+   "B": 0.339,
+   "A": 0.0085,
+   "I": 0.0,
+   "H": 0.0
+  },
+  "off_skew": {
+   "W": 0.84,
+   "B": 3.47,
+   "A": null,
+   "I": null,
+   "H": null
+  },
+  "off_n": {
+   "W": 77,
+   "B": 40,
+   "A": 1,
+   "I": 0,
+   "H": 0
+  },
+  "pop_W_share": 0.7799,
+  "pop_B_share": 0.0978,
+  "vict_W_share": 0.7887,
+  "vict_B_share": 0.1972,
+  "off_W_share": 0.6525,
+  "off_B_share": 0.339,
+  "pairs_n": 118,
+  "pairs_cross": 0.2796610169491525,
+  "exp_cross_pop": 0.369470423529872,
+  "O_E_cross": 0.757,
+  "O_E_WW": 0.878,
+  "O_E_BB": 19.505,
+  "O_E_full": {
+   "WW": 0.88,
+   "BB": 19.5,
+   "WB": 1.89,
+   "BW": 1.56
+  }
  },
  "TX_robbery": {
   "city": "Austin",
   "group": "robbery",
-  "pop_W_share": 0.599,
-  "pop_B_share": 0.0751,
-  "vict_n_known": 892,
-  "vict_W_share": 0.852,
-  "vict_B_share": 0.148,
-  "off_n_known": 1336,
-  "off_W_share": 0.5299,
-  "off_B_share": 0.4701,
-  "pairs_n": 1336,
-  "pairs_WW": 635,
-  "pairs_BB": 117,
-  "pairs_cross": 0.437125748502994,
-  "exp_cross_pop": 0.08996860506125232,
-  "O_E_cross": 4.859,
-  "O_E_WW": 1.325,
-  "O_E_BB": 15.53
+  "pop_share": {
+   "W": 0.7799,
+   "B": 0.0978,
+   "A": 0.1124,
+   "I": 0.0091,
+   "H": 0.0008
+  },
+  "vict_n_known": 958,
+  "vict_n_unknown": 78,
+  "vict_share": {
+   "W": 0.7933,
+   "B": 0.1378,
+   "A": 0.0658,
+   "I": 0.0021,
+   "H": 0.001
+  },
+  "vict_skew": {
+   "W": 1.02,
+   "B": 1.41,
+   "A": 0.59
+  },
+  "vict_n": {
+   "W": 760,
+   "B": 132,
+   "A": 63,
+   "I": 2,
+   "H": 1
+  },
+  "off_n_known": 1441,
+  "off_n_partial_unknown": 73,
+  "off_share": {
+   "W": 0.5226,
+   "B": 0.4768,
+   "A": 0.0,
+   "I": 0.0007,
+   "H": 0.0
+  },
+  "off_skew": {
+   "W": 0.67,
+   "B": 4.88,
+   "A": null,
+   "I": null,
+   "H": null
+  },
+  "off_n": {
+   "W": 753,
+   "B": 687,
+   "A": 0,
+   "I": 1,
+   "H": 0
+  },
+  "pop_W_share": 0.7799,
+  "pop_B_share": 0.0978,
+  "vict_W_share": 0.7933,
+  "vict_B_share": 0.1378,
+  "off_W_share": 0.5226,
+  "off_B_share": 0.4768,
+  "pairs_n": 1441,
+  "pairs_cross": 0.47814018043025674,
+  "exp_cross_pop": 0.369470423529872,
+  "O_E_cross": 1.294,
+  "O_E_WW": 0.724,
+  "O_E_BB": 8.494,
+  "O_E_full": {
+   "WW": 0.72,
+   "WB": 4.65,
+   "BW": 0.66,
+   "AB": 3.6,
+   "BB": 8.49,
+   "AW": 0.35
+  }
  },
  "TX_agg_assault": {
   "city": "Austin",
   "group": "agg_assault",
-  "pop_W_share": 0.599,
-  "pop_B_share": 0.0751,
-  "vict_n_known": 5701,
-  "vict_W_share": 0.8121,
-  "vict_B_share": 0.1879,
-  "off_n_known": 4206,
-  "off_W_share": 0.7035,
-  "off_B_share": 0.2965,
-  "pairs_n": 4206,
-  "pairs_WW": 2664,
-  "pairs_BB": 625,
-  "pairs_cross": 0.21802187351402758,
-  "exp_cross_pop": 0.08996860506125232,
-  "O_E_cross": 2.423,
-  "O_E_WW": 1.765,
-  "O_E_BB": 26.351
+  "pop_share": {
+   "W": 0.7799,
+   "B": 0.0978,
+   "A": 0.1124,
+   "I": 0.0091,
+   "H": 0.0008
+  },
+  "vict_n_known": 6026,
+  "vict_n_unknown": 1462,
+  "vict_share": {
+   "W": 0.7683,
+   "B": 0.1777,
+   "A": 0.049,
+   "I": 0.0033,
+   "H": 0.0017
+  },
+  "vict_skew": {
+   "W": 0.99,
+   "B": 1.82,
+   "A": 0.44,
+   "I": 0.36,
+   "H": 2.0
+  },
+  "vict_n": {
+   "W": 4630,
+   "B": 1071,
+   "A": 295,
+   "I": 20,
+   "H": 10
+  },
+  "off_n_known": 4375,
+  "off_n_partial_unknown": 551,
+  "off_share": {
+   "W": 0.6965,
+   "B": 0.2928,
+   "A": 0.0059,
+   "I": 0.0039,
+   "H": 0.0009
+  },
+  "off_skew": {
+   "W": 0.89,
+   "B": 2.99,
+   "A": 0.05,
+   "I": 0.43,
+   "H": null
+  },
+  "off_n": {
+   "W": 3047,
+   "B": 1281,
+   "A": 26,
+   "I": 17,
+   "H": 4
+  },
+  "pop_W_share": 0.7799,
+  "pop_B_share": 0.0978,
+  "vict_W_share": 0.7683,
+  "vict_B_share": 0.1777,
+  "off_W_share": 0.6965,
+  "off_B_share": 0.2928,
+  "pairs_n": 4375,
+  "pairs_cross": 0.24548571428571428,
+  "exp_cross_pop": 0.369470423529872,
+  "O_E_cross": 0.664,
+  "O_E_WW": 1.001,
+  "O_E_BB": 14.945,
+  "O_E_full": {
+   "WW": 1.0,
+   "BB": 14.95,
+   "BW": 0.88,
+   "WB": 1.86,
+   "AW": 0.22,
+   "WA": 0.03,
+   "AB": 0.62,
+   "WI": 0.42,
+   "AA": 0.2
+  }
  },
  "IL_homicide": {
   "city": "Chicago",
   "group": "homicide",
-  "pop_W_share": 0.3905,
-  "pop_B_share": 0.2842,
-  "vict_n_known": 457,
-  "vict_W_share": 0.2451,
-  "vict_B_share": 0.7549,
-  "off_n_known": 269,
-  "off_W_share": 0.2193,
-  "off_B_share": 0.7807,
-  "pairs_n": 269,
-  "pairs_WW": 48,
-  "pairs_BB": 194,
-  "pairs_cross": 0.10037174721189591,
-  "exp_cross_pop": 0.22190694743029094,
-  "O_E_cross": 0.452,
-  "O_E_WW": 1.17,
-  "O_E_BB": 8.932
+  "pop_share": {
+   "W": 0.5167,
+   "B": 0.376,
+   "A": 0.0944,
+   "I": 0.0121,
+   "H": 0.0008
+  },
+  "vict_n_known": 461,
+  "vict_n_unknown": 0,
+  "vict_share": {
+   "W": 0.243,
+   "B": 0.7484,
+   "A": 0.0087,
+   "I": 0.0,
+   "H": 0.0
+  },
+  "vict_skew": {
+   "W": 0.47,
+   "B": 1.99
+  },
+  "vict_n": {
+   "W": 112,
+   "B": 345,
+   "A": 4,
+   "I": 0,
+   "H": 0
+  },
+  "off_n_known": 270,
+  "off_n_partial_unknown": 75,
+  "off_share": {
+   "W": 0.2185,
+   "B": 0.7815,
+   "A": 0.0,
+   "I": 0.0,
+   "H": 0.0
+  },
+  "off_skew": {
+   "W": 0.42,
+   "B": 2.08,
+   "A": null,
+   "I": null,
+   "H": null
+  },
+  "off_n": {
+   "W": 59,
+   "B": 211,
+   "A": 0,
+   "I": 0,
+   "H": 0
+  },
+  "pop_W_share": 0.5167,
+  "pop_B_share": 0.376,
+  "vict_W_share": 0.243,
+  "vict_B_share": 0.7484,
+  "off_W_share": 0.2185,
+  "off_B_share": 0.7815,
+  "pairs_n": 270,
+  "pairs_cross": 0.1037037037037037,
+  "exp_cross_pop": 0.5825954042906017,
+  "O_E_cross": 0.178,
+  "O_E_WW": 0.666,
+  "O_E_BB": 5.082,
+  "O_E_full": {
+   "BB": 5.08,
+   "WB": 0.31,
+   "WW": 0.67,
+   "BW": 0.21
+  }
  },
  "IL_robbery": {
   "city": "Chicago",
   "group": "robbery",
-  "pop_W_share": 0.3905,
-  "pop_B_share": 0.2842,
-  "vict_n_known": 8899,
-  "vict_W_share": 0.5603,
-  "vict_B_share": 0.4397,
-  "off_n_known": 12315,
-  "off_W_share": 0.1478,
-  "off_B_share": 0.8522,
-  "pairs_n": 12315,
-  "pairs_WW": 1492,
-  "pairs_BB": 4531,
-  "pairs_cross": 0.5109216402760861,
-  "exp_cross_pop": 0.22190694743029094,
-  "O_E_cross": 2.302,
-  "O_E_WW": 0.795,
-  "O_E_BB": 4.557
+  "pop_share": {
+   "W": 0.5167,
+   "B": 0.376,
+   "A": 0.0944,
+   "I": 0.0121,
+   "H": 0.0008
+  },
+  "vict_n_known": 9696,
+  "vict_n_unknown": 1444,
+  "vict_share": {
+   "W": 0.5142,
+   "B": 0.4036,
+   "A": 0.0645,
+   "I": 0.0177,
+   "H": 0.0
+  },
+  "vict_skew": {
+   "W": 1.0,
+   "B": 1.07,
+   "A": 0.68,
+   "I": 1.47
+  },
+  "vict_n": {
+   "W": 4986,
+   "B": 3913,
+   "A": 625,
+   "I": 172,
+   "H": 0
+  },
+  "off_n_known": 13433,
+  "off_n_partial_unknown": 4026,
+  "off_share": {
+   "W": 0.1439,
+   "B": 0.8535,
+   "A": 0.0026,
+   "I": 0.0,
+   "H": 0.0
+  },
+  "off_skew": {
+   "W": 0.28,
+   "B": 2.27,
+   "A": 0.03,
+   "I": null,
+   "H": null
+  },
+  "off_n": {
+   "W": 1933,
+   "B": 11465,
+   "A": 35,
+   "I": 0,
+   "H": 0
+  },
+  "pop_W_share": 0.5167,
+  "pop_B_share": 0.376,
+  "vict_W_share": 0.5142,
+  "vict_B_share": 0.4036,
+  "off_W_share": 0.1439,
+  "off_B_share": 0.8535,
+  "pairs_n": 13433,
+  "pairs_cross": 0.5511054864884984,
+  "exp_cross_pop": 0.5825954042906017,
+  "O_E_cross": 0.946,
+  "O_E_WW": 0.416,
+  "O_E_BB": 2.386,
+  "O_E_full": {
+   "BB": 2.39,
+   "WW": 0.42,
+   "WB": 2.29,
+   "AB": 1.6,
+   "BW": 0.13,
+   "IB": 3.42,
+   "AW": 0.16,
+   "WA": 0.03,
+   "AA": 0.06,
+   "BA": 0.01,
+   "IW": 0.13
+  }
  },
  "IL_agg_assault": {
   "city": "Chicago",
   "group": "agg_assault",
-  "pop_W_share": 0.3905,
-  "pop_B_share": 0.2842,
-  "vict_n_known": 8998,
-  "vict_W_share": 0.4445,
-  "vict_B_share": 0.5555,
-  "off_n_known": 4864,
-  "off_W_share": 0.2556,
-  "off_B_share": 0.7444,
-  "pairs_n": 4864,
-  "pairs_WW": 1114,
-  "pairs_BB": 2593,
-  "pairs_cross": 0.23787006578947367,
-  "exp_cross_pop": 0.22190694743029094,
-  "O_E_cross": 1.072,
-  "O_E_WW": 1.502,
-  "O_E_BB": 6.603
+  "pop_share": {
+   "W": 0.5167,
+   "B": 0.376,
+   "A": 0.0944,
+   "I": 0.0121,
+   "H": 0.0008
+  },
+  "vict_n_known": 9516,
+  "vict_n_unknown": 3458,
+  "vict_share": {
+   "W": 0.4203,
+   "B": 0.5252,
+   "A": 0.0478,
+   "I": 0.0066,
+   "H": 0.0
+  },
+  "vict_skew": {
+   "W": 0.81,
+   "B": 1.4,
+   "A": 0.51,
+   "I": 0.55
+  },
+  "vict_n": {
+   "W": 4000,
+   "B": 4998,
+   "A": 455,
+   "I": 63,
+   "H": 0
+  },
+  "off_n_known": 5120,
+  "off_n_partial_unknown": 1944,
+  "off_share": {
+   "W": 0.2574,
+   "B": 0.7354,
+   "A": 0.0064,
+   "I": 0.0008,
+   "H": 0.0
+  },
+  "off_skew": {
+   "W": 0.5,
+   "B": 1.96,
+   "A": 0.07,
+   "I": null,
+   "H": null
+  },
+  "off_n": {
+   "W": 1318,
+   "B": 3765,
+   "A": 33,
+   "I": 4,
+   "H": 0
+  },
+  "pop_W_share": 0.5167,
+  "pop_B_share": 0.376,
+  "vict_W_share": 0.4203,
+  "vict_B_share": 0.5252,
+  "off_W_share": 0.2574,
+  "off_B_share": 0.7354,
+  "pairs_n": 5120,
+  "pairs_cross": 0.273046875,
+  "exp_cross_pop": 0.5825954042906017,
+  "O_E_cross": 0.469,
+  "O_E_WW": 0.815,
+  "O_E_BB": 3.582,
+  "O_E_full": {
+   "WW": 0.81,
+   "BB": 3.58,
+   "BW": 0.13,
+   "WB": 1.03,
+   "IB": 1.63,
+   "AB": 0.58,
+   "AA": 0.26,
+   "AW": 0.27,
+   "WA": 0.08,
+   "IW": 0.22
+  }
  }
 }

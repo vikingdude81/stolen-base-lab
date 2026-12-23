@@ -13,11 +13,18 @@ Writes data/fbi/test_I4_results.json.
 import json, os, sys, csv, urllib.request
 from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from run_nibrs import load_state, CITY_AGENCY, RACE
+from run_nibrs import load_state, CITY_AGENCY
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FBI = os.path.join(ROOT, 'data', 'fbi')
 CITY_GEO = {'TX': ('Austin', '48', '4805000'), 'IL': ('Chicago', '17', '1714000')}
+# NIBRS 2024 two-digit race codes (98 = not reported, 99 = unknown)
+RACE4 = {'10': 'W', '20': 'B', '30': 'I', '40': 'A', '50': 'H'}
+RACES = 'WBAIH'
+RACE_NAMES = {'W': 'White', 'B': 'Black', 'I': 'Am.Indian/AN', 'A': 'Asian', 'H': 'NatHaw/PI'}
+# ACS B02001 columns for single-race shares
+ACS_COL = {'W': 'B02001_002E', 'B': 'B02001_003E', 'I': 'B02001_004E',
+           'A': 'B02001_005E', 'H': 'B02001_006E'}
 
 def get(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'})
@@ -28,10 +35,10 @@ def pop_composition(st_fips, place_id):
     dat = j['response']['data']; hdr = dat[0]
     gi = hdr.index('GEO_ID')
     row = next(r for r in dat[1:] if r[gi] == '1600000US' + place_id)
-    tot = int(row[hdr.index('B02001_001E')])
-    w = int(row[hdr.index('B02001_002E')])   # white alone or in combination
-    b = int(row[hdr.index('B02001_003E')])   # black alone or in combination
-    return {'total': tot, 'W': w, 'B': b, 'sW': w/tot, 'sB': b/tot}
+    cnt = {k: int(row[hdr.index(col)]) for k, col in ACS_COL.items()}
+    tot = sum(cnt.values())   # renormalize to single-race base (NIBRS has no multi-race code)
+    return {'single_total': tot, 'counts': cnt,
+            'share': {k: cnt[k]/tot for k in RACES}}
 
 def main():
     out = {}
@@ -42,42 +49,58 @@ def main():
         ag = CITY_AGENCY[st]
         for grp in ('homicide', 'robbery', 'agg_assault'):
             vrace, orace, pairs = Counter(), Counter(), Counter()
+            v_unknown = o_unknown = v_tot = o_tot = 0
             for vid, gs in vgrp.items():
                 if grp not in gs: continue
                 vr, _, agency = vict[vid]
                 if agency != ag: continue
-                if vr in RACE: vrace[RACE[vr]] += 1
+                v_tot += 1
+                if vr in RACE4: vrace[RACE4[vr]] += 1
+                else: v_unknown += 1
                 for oid, _ in rel.get(vid, []):
                     o = offd.get(oid, '0')
-                    if o in RACE and vr in RACE:
-                        orace[RACE[o]] += 1
-                        pairs[RACE[vr] + RACE[o]] += 1
-            vk = vrace['W'] + vrace['B']; ok = orace['W'] + orace['B']
+                    if o in RACE4 and vr in RACE4:
+                        orace[RACE4[o]] += 1
+                        pairs[RACE4[vr] + RACE4[o]] += 1
+                    elif o in RACE4 or vr in RACE4:
+                        o_unknown += 1
+            vk = sum(vrace[r] for r in RACES); ok = sum(orace[r] for r in RACES)
             if vk == 0: continue
             r = {'city': name, 'group': grp,
-                 'pop_W_share': round(pop['sW'], 4), 'pop_B_share': round(pop['sB'], 4),
-                 'vict_n_known': vk, 'vict_W_share': round(vrace['W']/vk, 4), 'vict_B_share': round(vrace['B']/vk, 4),
-                 'off_n_known': ok, 'off_W_share': round(orace['W']/ok, 4) if ok else None,
-                 'off_B_share': round(orace['B']/ok, 4) if ok else None}
+                 'pop_share': {k: round(pop['share'][k], 4) for k in RACES},
+                 'vict_n_known': vk, 'vict_n_unknown': v_unknown,
+                 'vict_share': {k: round(vrace[k]/vk, 4) for k in RACES},
+                 'vict_skew': {k: round((vrace[k]/vk)/pop['share'][k], 2) for k in RACES if vrace[k] >= 10},
+                 'vict_n': {k: vrace[k] for k in RACES},
+                 'off_n_known': ok, 'off_n_partial_unknown': o_unknown,
+                 'off_share': {k: round(orace[k]/ok, 4) if ok else None for k in RACES},
+                 'off_skew': {k: round((orace[k]/ok)/pop['share'][k], 2) if ok and orace[k] >= 10 else None for k in RACES},
+                 'off_n': {k: orace[k] for k in RACES}}
+            # backward-compat W/B keys
+            r['pop_W_share'] = r['pop_share']['W']; r['pop_B_share'] = r['pop_share']['B']
+            r['vict_W_share'] = r['vict_share']['W']; r['vict_B_share'] = r['vict_share']['B']
+            r['off_W_share'] = r['off_share']['W']; r['off_B_share'] = r['off_share']['B']
             pk = sum(pairs.values())
-            obs_cross = (pairs['WB']+pairs['BW'])/pk if pk else 0.0
-            exp_cross = 2*pop['sW']*pop['sB']
+            obs_cross = sum(c for k, c in pairs.items() if k[0] != k[1])/pk if pk else 0.0
+            exp_cross = sum(pop['share'][a]*pop['share'][b] for a in RACES for b in RACES if a != b)
             if pk:
-                r.update(pairs_n=pk,
-                         pairs_WW=pairs['WW'], pairs_BB=pairs['BB'],
-                         pairs_cross=obs_cross,
-                         exp_cross_pop=exp_cross,
-                         O_E_cross=round(obs_cross/exp_cross, 3),
-                         O_E_WW=round((pairs['WW']/pk)/(pop['sW']**2), 3),
-                         O_E_BB=round((pairs['BB']/pk)/(pop['sB']**2), 3))
+                r['pairs_n'] = pk
+                r['pairs_cross'] = obs_cross
+                r['exp_cross_pop'] = exp_cross
+                r['O_E_cross'] = round(obs_cross/exp_cross, 3)
+                r['O_E_WW'] = round((pairs['WW']/pk)/(pop['share']['W']**2), 3)
+                r['O_E_BB'] = round((pairs['BB']/pk)/(pop['share']['B']**2), 3)
+                r['O_E_full'] = {ab: round((pairs[ab]/pk)/(pop['share'][ab[0]]*pop['share'][ab[1]]), 2)
+                                 for ab in pairs if pairs[ab] >= 5}
             key = '%s_%s' % (st, grp)
             out[key] = r
-            print('%-10s %-11s pop W %.3f B %.3f | victims W %.3f (x%.2f) B %.3f (x%.2f) | offenders W %.3f B %.3f | pairs n=%d cross %.3f vs pop-expected %.3f (O/E %.2f)' %
-                  (name, grp, pop['sW'], pop['sB'],
-                   r['vict_W_share'], r['vict_W_share']/pop['sW'],
-                   r['vict_B_share'], r['vict_B_share']/pop['sB'],
-                   (r['off_W_share'] or 0), (r['off_B_share'] or 0),
-                   pk, obs_cross if pk else 0, exp_cross if pk else 0, r.get('O_E_cross', 0)))
+            print('== %s %s (vict n=%d unk=%d | off n=%d)' % (name, grp, vk, v_unknown, ok))
+            for k in RACES:
+                print('   %-14s pop %6.2f%%  vict %6.2f%% (n=%-5d x%s)  off %6.2f%% (n=%-5d x%s)' % (
+                    RACE_NAMES[k], 100*pop['share'][k], 100*r['vict_share'][k], vrace[k],
+                    ('%.1f' % r['vict_skew'][k]) if k in r['vict_skew'] else 'n<10',
+                    100*(r['off_share'][k] or 0), orace[k],
+                    ('%.1f' % r['off_skew'][k]) if r['off_skew'][k] is not None else 'n<10'))
     with open(os.path.join(FBI, 'test_I4_results.json'), 'w') as f:
         json.dump(out, f, indent=1)
     print('wrote data/fbi/test_I4_results.json')
