@@ -1,7 +1,7 @@
 # What "High-Crime Area" Actually Measures
 ### A stolen-base decomposition of the shell-chart crime rate
 
-**TL;DR:** We ran the test behind the "shell chart" argument on public data, at block-group resolution, before anyone else did. Per-resident crime rates across neighborhoods scale essentially **one-for-one with how many bodies are around** — measured independently, via non-crime police demand. But the decomposition splits crime into two regimes with opposite exposure behavior, and that split tells us which parts of the fear are crowd counts and which are something real.
+**TL;DR:** We ran the test behind the "shell chart" argument on public data, at block-group resolution, before anyone else did. Per-resident crime rates across neighborhoods scale essentially **one-for-one with how many bodies are around** — measured independently, via non-crime police demand. Corrected count models (2026-12-23) show this holds for nearly **every** category, homicide included: what separates crime types is not presence-scaling but **relationship structure** — who meets whom, known-network vs stranger-across-groups.
 
 ---
 
@@ -36,28 +36,31 @@ One-for-one. 84% of the variance in "crime per resident" across the metro is pre
 ### B–D. The ratios collapse
 - Bottom quintile of block groups to top quintile by crime rate: crime ratio **27.5x** — but the stolen-base ratio is **16.3x**. Most of the "risk difference" is presence. (At the very top quintile real hot-spot concentration remains — the honest edge.)
 - Split the metro at the presence median: crime per resident ratio **5.3x**, violent per resident ratio **5.2x** — stolen-base ratio **5.5x**. The risk ratio *is* the crowd ratio. Per person actually present, violent exposure in the high-presence half is slightly **lower**.
-- Risk per encounter (crime calls per service call) is nearly constant across the metro: suburban 0.183, dense core 0.221. A 1.2x spread where the unadjusted chart implies 28x.
+- Risk per encounter (crime calls per service call) is nearly constant across the metro: suburban 0.184, rural-poverty shell 0.195, dense core 0.221 (sentinel-corrected shells, 2026-12-23). A 1.2x spread where the unadjusted chart implies 28x.
 
 ### E–F. It holds inside the day too
 Across 12,921 block-group × hour cells, crime counts still scale with stolen-base counts at **slope 0.86**. Citywide, crime risk per encounter is **flat all day**: 0.17–0.25 crime calls per service call, peaking ~1.3x at 2 a.m. Night doesn't make encounters more criminal by an order of magnitude — it just moves encounters around. (Within-block-group night/day ratios correlate only weakly — slope 0.53 — because nighttime activity is alcohol- and consumption-weighted; that is a real residual, and it is about *situations*, not shells.)
 
-### G. The category decomposition — the result that makes this more than a debunk
-Regress *each crime category separately* on the stolen base. The categories sort into two exposure regimes, and the sorting is Crim-101 correct:
+### G. The category decomposition — corrected 2026-12-23
+An early version of this writeup claimed the categories sort into two exposure regimes (volume crime slope ≈1, homicide 0.06 "resident-scaled"). **That claim is withdrawn:** the low-end slopes were an artifact of regressing log-ratios with a +0.5 pseudo-count on sparse outcomes — the offset compresses slopes toward zero when counts are near zero. With a proper quasi-Poisson count model (log E[count] = log pop + b0 + s·log(presence per 1k residents), dispersion-inflated SEs, Bonferroni over 39 categories), nearly every category scales ≈1 with presence:
 
-| Presence-scaled (slope ≈ 1) | Resident-scaled (slope ≈ 0) |
-|---|---|
-| Theft 1.01, Simple assault 1.01 | Theft-adjacent fraud 0.30, Weapons violations 0.19 |
-| Auto theft 0.91, Sex crimes 0.93 | Child abuse/neglect 0.31 |
-| Shoot/stab 0.89, Property damage 0.89 | Arson 0.10, Bomb 0.07 |
-| Robbery 0.76, Burglary 0.83 | **Homicide 0.06** |
-| Drugs 0.81, DUI 0.69 | Prostitution 0.00 |
+| Category | s | Category | s |
+|---|---|---|---|
+| Child abuse/neglect | 0.75 ±0.06 | Weapons violations | **1.11 ±0.08** |
+| Shoot/stab | 0.80 ±0.04 | Theft | 1.14 ±0.03 |
+| Auto theft | 0.85 ±0.02 | Drugs | 1.15 ±0.03 |
+| Burglary | 0.94 ±0.03 | Robbery | 1.19 ±0.04 |
+| Simple assault | 0.94 ±0.02 | Arson | 1.20 ±0.13 |
+| **Homicide** | **1.02 ±0.16** | Sex crimes | 1.21 ±0.03 |
 
-Street and volume crime — the categories that *dominate the scary per-capita headline numbers* — scale with crowds. Homicide, weapons, arson, domestic violence: **do not move with crowds at all.** They scale with the resident population — which means their spatial concentration is a genuine place-bound signal, not a denominator artifact.
+Only prostitution (n=3 calls, not estimable) fails. The exposure story is *stronger* than first claimed: murder in Austin scales one-for-one with who is physically around, not with who sleeps there.
+
+What *does* split the categories is the **relationship structure** measured directly in FBI NIBRS microdata (Phase 4): homicide 60–74% known-acquaintance vs robbery 51–66% stranger; victim×offender race pairs run homophilous for expressive violence (Chicago homicide cross-race O/E 0.45) and heterophilous for predatory robbery (O/E 2.3–4.9). Expressive violence runs inside the known network; acquisitive violence hunts across group lines into crowd space. Same exposure scaling, different contact graph.
 
 ## 5. What this says to the shell argument
 
-1. **The 28x gut-punch is mostly census of bodies.** The categories that produce the urban-core shock rate — theft, simple assault, disturbance-adjacent everything — scale 1:1 with presence. A shell that is defined by density *defines itself into* high per-capita rates.
-2. **The lethal tail is real but separate.** Homicide in Austin is orthogonal to presence (slope 0.06). Where it concentrates, something is actually concentrated — resident networks, deprivation, conflict structures. That belongs in a model of its own. Mixing it into volume-crime rates is how shell charts borrow the credibility of the real signal to smuggle the artifact.
+1. **The 28x gut-punch is mostly census of bodies.** Under the corrected count model, *all* the categories that produce the urban-core shock rate — theft, assault, weapons, even homicide — scale ≈1:1 with presence. A shell that is defined by density *defines itself into* high per-capita rates.
+2. **The lethal tail is not separate in exposure — it is separate in contact structure.** Homicide scales with presence (1.02 ± 0.16), but NIBRS shows it is overwhelmingly known-network (60–74% known-acquaintance) and homophilous, while robbery is stranger-across-groups. Where either concentrates, what is concentrated is an **encounter network**, not a sleep population. Mixing relationship-structured violence into per-resident volume rates is how shell charts smuggle a denominator artifact inside a real signal.
 3. **The unit was wrong, not the arithmetic.** A census block group is a *sleep container* — an isolated substrate. The phenomenon lives in the **encounter network**: people of shell i getting victimized in shell j. The right object is a flow matrix M[i,j] (incident location × victim residence), of which every shell rate is just a marginal. Until you estimate M, every per-capita shell contrast is a mixture of presence, exposure-selection, and propensity that you cannot separate.
 4. **Replication status.** Austin's own shells barely differ at all (dense-core vs suburban crime ratio 1.3x, presence ratio 1.0x) — Austin is not a city of extreme shells, which is itself instructive; the within-shell collapse is perfect everywhere (slope 1.00/1.08/1.01, corr ~0.9 in all three). The full national-shell replication — Rust Belt metros with the actual 28x spread, victim-residence flow matrices where departments record victim address, and LEHD commute-daytime validation — is the next phase.
 
@@ -66,11 +69,11 @@ Street and volume crime — the categories that *dominate the scary per-capita h
 - One mid-size metro, one year. Austin's crime is call-coded, not adjudicated.
 - Service calls proxy *police-visible* activity; residential blocks under-report sleeping bodies and commercial blocks over-report passing ones — the proxy blends presence with activity density, which if anything *weakens* the presence story (sleeping populations are invisible to the stolen base but counted in ACS).
 - The pseudo-count 0.5 for empty cells, population floor 300, and category lists are in the data files; sensitivity checks pending.
-- Child abuse slope 0.31 not 0: it is partially public (schools, hospitals generate calls in the BG where the child is *seen*), which is itself an example of the location-vs-residence mismatch.
+- Child abuse scales 0.75 with presence (not flat as first reported): it is partially public (schools, hospitals generate calls in the BG where the child is *seen*), which is itself an example of the location-vs-residence mismatch.
 
 ## 7. The one-sentence version
 
-**"High-crime area" is mostly "high-presence area" priced at a near-constant risk per encounter; the presence-independent crimes that remain are a different phenomenon and need a different map.**
+**"High-crime area" is mostly "high-presence area" priced at a near-constant risk per encounter — and this holds for nearly every crime category, homicide included; what the categories really differ in is who meets whom.**
 
 ---
 *Files: `austin_bg_test.json` (per-block-group table), `austin_cfs_2024.json` (raw grouped CAD), `austin_hourly.json`, `austin_bg_attrs.json`, `austin_bg_shells.json`, `METHOD.md` (test definitions), `sb_plot.py` + `regime_plot.py` (figures), `category_regimes.png`, `stolen_base_test.png`. Data sources: data.austintexas.gov `e687-fx2y`; data.census.gov keyless ACS API. All public, no keys, no FOIA.*

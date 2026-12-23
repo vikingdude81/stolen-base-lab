@@ -85,6 +85,12 @@ for k in sorted(agg):
     print('  %-28s BGs %4d pop %6.0fk crime/1k %5.1f svc/1k %6.1f risk/call %.3f  within-slope %.2f'
           % (k, a[3], P/1000, a[1]*1000/P, a[2]*1000/P, a[1]/a[2], b))
 
+# write the corrected shell table back (sentinel income -> null, corrected shell)
+fixed = [x[:9] + [x[9] if valid(x[9]) else None, newshell[x[0]]] for x in sh]
+with open(os.path.join(ROOT, 'data', 'austin_bg_shells.json'), 'w') as f:
+    json.dump(fixed, f)
+print('  wrote corrected data/austin_bg_shells.json (%d rows, %d reassigned)' % (len(fixed), moved))
+
 # ---------- 2. TEST-G-FIX (Poisson count model + bootstrap CI) ----------
 print('\nTEST-G-FIX (count model: log mu ~ log presence + log pop; slope=b1-b2):')
 def inv3(A):

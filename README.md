@@ -2,7 +2,7 @@
 
 **What "high-crime area" actually measures.** A public, reproducible test of the claim that per-resident crime-rate differences between neighborhood "shells" reveal differences in *populations* — using the stolen-base estimator (Sherman et al.) on police calls-for-service data.
 
-Result, in one line: **per-resident crime rates scale essentially one-for-one with measured presence (non-crime police demand), and the crime categories split into two exposure regimes — crowd-scaled volume crime vs presence-independent lethal/domestic crime — so per-capita "shell" contrasts mostly count bodies, not people.**
+Result, in one line: **per-resident crime rates scale essentially one-for-one with measured presence (non-crime police demand) — under corrected count models, for nearly every crime category including homicide — so per-capita "shell" contrasts mostly count bodies, not people; what crime categories really differ in is relationship structure (known-network vs stranger-across-groups, measured in FBI NIBRS microdata).**
 
 Full explainer: [`WRITEUP.md`](WRITEUP.md) · Test definitions & caveats: [`METHOD.md`](METHOD.md)
 
@@ -48,13 +48,18 @@ data/     austin_cfs_2024.json   grouped CAD: block group x category x count (20
           austin_hourly.json     block group x hour, crime & service
           austin_bg_test.json    assembled BG table (pop, crime, stolen base, violent)
           austin_bg_attrs.json   ACS income + land area per BG
-          austin_bg_shells.json  BG table + shell classification
+          austin_bg_shells.json  BG table + shell classification (sentinel-corrected 12-23)
+          fbi/                   NIBRS microdata slices + test_I*_results.json
 METHOD.md       exact categories, endpoints, test definitions, caveats
 WRITEUP.md      publishable explainer of the whole result
 THREAD.md       X thread version
+docs/     reviews/               external review packets + verdicts
+          review_fixes_2026-12-23.txt   corrected TEST-G/B/H output (fix_review.py)
 scripts/  run_tests.py           reproduce all tests from data/ (stdlib)
+          test_i4.py             TEST-I4 race-vs-local-population harness
+          fix_review.py          corrected G/B/H + sentinel shell reclassification
           fetch_austin.py        re-fetch raw inputs (public keyless APIs)
-          sb_plot.py regime_plot.py   figures
+          sb_plot.py regime_plot_v2.py   figures
 ```
 
 ## Data sources (public, no keys, no FOIA)

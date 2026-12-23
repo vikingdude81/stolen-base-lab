@@ -5,6 +5,7 @@ SHELLS-FIX (sentinel ACS income removed from assignment):
   S2 rural/small-town poverty  BGs   72 pop    117k crime/1k  53.2 svc/1k  272.3 risk/call 0.195  within-slope 1.04
   S3 dense core                BGs  162 pop    277k crime/1k  43.4 svc/1k  196.1 risk/call 0.221  within-slope 1.01
   UNK income-unknown           BGs   27 pop     30k crime/1k  88.5 svc/1k  454.4 risk/call 0.195  within-slope 1.25
+  wrote corrected data/austin_bg_shells.json (648 rows, 36 reassigned)
 
 TEST-G-FIX (count model: log mu ~ log presence + log pop; slope=b1-b2):
   Prostitution                 poisson s +0.43 (se 0.56)  n_inc      3  ratio-slope 95%CI [-0.00,+0.01]
