@@ -27,6 +27,9 @@ python scripts/fetch_austin.py     # re-pull raw inputs from public APIs (keyles
 | E — block-group × hour cells (n=12,921) | slope 0.86 |
 | F — per-BG night/day crime ~ night/day service | slope 0.53 (honest residual: consumption) |
 | G — per-category slopes | Theft **1.01** · Simple assault **1.01** · Auto theft 0.91 · Robbery 0.76 — vs Arson 0.10 · Weapons **0.19** · Child abuse 0.31 · **Homicide 0.06** · Prostitution 0.00 |
+| I1 — NIBRS victim×offender race pairs (TX/IL 2024 microdata) | cross-group violent encounters **0.2–0.6×** random-mixing expectation, within-group 1.2–3.4× — composition coefficients measure encounter-network adjacency |
+| I2 — NIBRS victim residency | ≥**16%** of homicide victims (of known-status) are nonresidents of the reporting jurisdiction — the per-capita denominator is measurably contaminated (lower bound) |
+| I3 — NIBRS relationship structure | Robbery 51–66% stranger; homicide 60–74% known — the TEST G two-regime split holds outside Austin |
 
 TEST G is the crux: the categories that dominate scary per-capita headlines scale with crowds; the lethal and domestic categories do not move with crowds at all. They are a separate, place-bound phenomenon — real, but a different object than the volume-crime rates shell charts quote.
 

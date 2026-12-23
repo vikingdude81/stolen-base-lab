@@ -1,0 +1,640 @@
+{
+ "TX": {
+  "city": "Austin PD",
+  "I2_statewide": {
+   "agg_assault": {
+    "total": 182626,
+    "resident": 91272,
+    "nonresident": 17799,
+    "outside_us": 0,
+    "unknown": 73555,
+    "pct_nonresident_of_known": 16.32
+   },
+   "burglary": {
+    "total": 107684,
+    "resident": 11187,
+    "nonresident": 2144,
+    "outside_us": 0,
+    "unknown": 94353,
+    "pct_nonresident_of_known": 16.08
+   },
+   "homicide": {
+    "total": 1834,
+    "resident": 966,
+    "nonresident": 185,
+    "outside_us": 0,
+    "unknown": 683,
+    "pct_nonresident_of_known": 16.07
+   },
+   "robbery": {
+    "total": 27148,
+    "resident": 13273,
+    "nonresident": 2491,
+    "outside_us": 0,
+    "unknown": 11384,
+    "pct_nonresident_of_known": 15.8
+   },
+   "sex_offense": {
+    "total": 15577,
+    "resident": 7888,
+    "nonresident": 2117,
+    "outside_us": 0,
+    "unknown": 5572,
+    "pct_nonresident_of_known": 21.16
+   },
+   "simple_assault": {
+    "total": 282772,
+    "resident": 163439,
+    "nonresident": 30933,
+    "outside_us": 0,
+    "unknown": 88400,
+    "pct_nonresident_of_known": 15.91
+   }
+  },
+  "I1_statewide": {
+   "agg_assault": {
+    "n_pairs": 106469,
+    "observed": {
+     "WW": 58050,
+     "WB": 13503,
+     "BW": 5941,
+     "BB": 28975
+    },
+    "expected_indep": {
+     "WW": 43005.5,
+     "WB": 28547.5,
+     "BW": 20985.5,
+     "BB": 13930.5
+    },
+    "oe_ratio": {
+     "WW": 1.35,
+     "WB": 0.47,
+     "BW": 0.28,
+     "BB": 2.08
+    }
+   },
+   "homicide": {
+    "n_pairs": 2087,
+    "observed": {
+     "WW": 986,
+     "WB": 279,
+     "BW": 134,
+     "BB": 688
+    },
+    "expected_indep": {
+     "WW": 678.9,
+     "WB": 586.1,
+     "BW": 441.1,
+     "BB": 380.9
+    },
+    "oe_ratio": {
+     "WW": 1.45,
+     "WB": 0.48,
+     "BW": 0.3,
+     "BB": 1.81
+    }
+   },
+   "robbery": {
+    "n_pairs": 29265,
+    "observed": {
+     "WW": 10802,
+     "WB": 10618,
+     "BW": 1214,
+     "BB": 6631
+    },
+    "expected_indep": {
+     "WW": 8794.9,
+     "WB": 12625.1,
+     "BW": 3221.1,
+     "BB": 4623.9
+    },
+    "oe_ratio": {
+     "WW": 1.23,
+     "WB": 0.84,
+     "BW": 0.38,
+     "BB": 1.43
+    }
+   },
+   "simple_assault": {
+    "n_pairs": 301415,
+    "observed": {
+     "WW": 185716,
+     "WB": 29572,
+     "BW": 12403,
+     "BB": 73724
+    },
+    "expected_indep": {
+     "WW": 141508.0,
+     "WB": 73780.0,
+     "BW": 56611.0,
+     "BB": 29516.0
+    },
+    "oe_ratio": {
+     "WW": 1.31,
+     "WB": 0.4,
+     "BW": 0.22,
+     "BB": 2.5
+    }
+   }
+  },
+  "I3_statewide": {
+   "agg_assault": {
+    "pairs": 132564,
+    "stranger_pct": 23.7,
+    "known_pct_of_known_rel": 66.6
+   },
+   "homicide": {
+    "pairs": 2327,
+    "stranger_pct": 17.3,
+    "known_pct_of_known_rel": 73.8
+   },
+   "robbery": {
+    "pairs": 36011,
+    "stranger_pct": 51.2,
+    "known_pct_of_known_rel": 21.5
+   },
+   "simple_assault": {
+    "pairs": 320638,
+    "stranger_pct": 10.5,
+    "known_pct_of_known_rel": 88.3
+   }
+  },
+  "I2_city": {
+   "agg_assault": {
+    "total": 7488,
+    "resident": 1481,
+    "nonresident": 164,
+    "outside_us": 0,
+    "unknown": 5843,
+    "pct_nonresident_of_known": 9.97
+   },
+   "burglary": {
+    "total": 2353,
+    "resident": 46,
+    "nonresident": 24,
+    "outside_us": 0,
+    "unknown": 2283,
+    "pct_nonresident_of_known": 34.29
+   },
+   "homicide": {
+    "total": 71,
+    "resident": 14,
+    "nonresident": 3,
+    "outside_us": 0,
+    "unknown": 54,
+    "pct_nonresident_of_known": 17.65
+   },
+   "robbery": {
+    "total": 1036,
+    "resident": 236,
+    "nonresident": 47,
+    "outside_us": 0,
+    "unknown": 753,
+    "pct_nonresident_of_known": 16.61
+   },
+   "sex_offense": {
+    "total": 666,
+    "resident": 138,
+    "nonresident": 35,
+    "outside_us": 0,
+    "unknown": 493,
+    "pct_nonresident_of_known": 20.23
+   },
+   "simple_assault": {
+    "total": 9661,
+    "resident": 2195,
+    "nonresident": 268,
+    "outside_us": 0,
+    "unknown": 7198,
+    "pct_nonresident_of_known": 10.88
+   }
+  },
+  "I1_city": {
+   "agg_assault": {
+    "n_pairs": 4206,
+    "observed": {
+     "WW": 2664,
+     "WB": 622,
+     "BW": 295,
+     "BB": 625
+    },
+    "expected_indep": {
+     "WW": 2311.8,
+     "WB": 974.2,
+     "BW": 647.2,
+     "BB": 272.8
+    },
+    "oe_ratio": {
+     "WW": 1.15,
+     "WB": 0.64,
+     "BW": 0.46,
+     "BB": 2.29
+    }
+   },
+   "homicide": {
+    "n_pairs": 116,
+    "observed": {
+     "WW": 63,
+     "WB": 17,
+     "BW": 14,
+     "BB": 22
+    },
+    "expected_indep": {
+     "WW": 53.1,
+     "WB": 26.9,
+     "BW": 23.9,
+     "BB": 12.1
+    },
+    "oe_ratio": {
+     "WW": 1.19,
+     "WB": 0.63,
+     "BW": 0.59,
+     "BB": 1.82
+    }
+   },
+   "robbery": {
+    "n_pairs": 1336,
+    "observed": {
+     "WW": 635,
+     "WB": 511,
+     "BW": 73,
+     "BB": 117
+    },
+    "expected_indep": {
+     "WW": 607.3,
+     "WB": 538.7,
+     "BW": 100.7,
+     "BB": 89.3
+    },
+    "oe_ratio": {
+     "WW": 1.05,
+     "WB": 0.95,
+     "BW": 0.73,
+     "BB": 1.31
+    }
+   },
+   "simple_assault": {
+    "n_pairs": 10154,
+    "observed": {
+     "WW": 6470,
+     "WB": 1459,
+     "BW": 518,
+     "BB": 1707
+    },
+    "expected_indep": {
+     "WW": 5456.8,
+     "WB": 2472.2,
+     "BW": 1531.2,
+     "BB": 693.8
+    },
+    "oe_ratio": {
+     "WW": 1.19,
+     "WB": 0.59,
+     "BW": 0.34,
+     "BB": 2.46
+    }
+   }
+  },
+  "I3_city": {
+   "agg_assault": {
+    "pairs": 4946,
+    "stranger_pct": 35.2,
+    "known_pct_of_known_rel": 53.1
+   },
+   "homicide": {
+    "pairs": 124,
+    "stranger_pct": 21.8,
+    "known_pct_of_known_rel": 66.2
+   },
+   "robbery": {
+    "pairs": 1505,
+    "stranger_pct": 65.6,
+    "known_pct_of_known_rel": 13.1
+   },
+   "simple_assault": {
+    "pairs": 10776,
+    "stranger_pct": 22.9,
+    "known_pct_of_known_rel": 74.2
+   }
+  }
+ },
+ "IL": {
+  "city": "Chicago PD",
+  "I2_statewide": {
+   "agg_assault": {
+    "total": 57736,
+    "resident": 26102,
+    "nonresident": 5190,
+    "outside_us": 0,
+    "unknown": 26444,
+    "pct_nonresident_of_known": 16.59
+   },
+   "burglary": {
+    "total": 45726,
+    "resident": 1993,
+    "nonresident": 306,
+    "outside_us": 0,
+    "unknown": 43427,
+    "pct_nonresident_of_known": 13.31
+   },
+   "homicide": {
+    "total": 784,
+    "resident": 463,
+    "nonresident": 90,
+    "outside_us": 0,
+    "unknown": 231,
+    "pct_nonresident_of_known": 16.27
+   },
+   "robbery": {
+    "total": 14280,
+    "resident": 8883,
+    "nonresident": 2275,
+    "outside_us": 0,
+    "unknown": 3122,
+    "pct_nonresident_of_known": 20.39
+   },
+   "sex_offense": {
+    "total": 5562,
+    "resident": 2576,
+    "nonresident": 969,
+    "outside_us": 0,
+    "unknown": 2017,
+    "pct_nonresident_of_known": 27.33
+   },
+   "simple_assault": {
+    "total": 138149,
+    "resident": 85861,
+    "nonresident": 14602,
+    "outside_us": 0,
+    "unknown": 37686,
+    "pct_nonresident_of_known": 14.53
+   }
+  },
+  "I1_statewide": {
+   "agg_assault": {
+    "n_pairs": 25671,
+    "observed": {
+     "WW": 10447,
+     "WB": 5112,
+     "BW": 1125,
+     "BB": 8987
+    },
+    "expected_indep": {
+     "WW": 7013.7,
+     "WB": 8545.3,
+     "BW": 4558.3,
+     "BB": 5553.7
+    },
+    "oe_ratio": {
+     "WW": 1.49,
+     "WB": 0.6,
+     "BW": 0.25,
+     "BB": 1.62
+    }
+   },
+   "homicide": {
+    "n_pairs": 596,
+    "observed": {
+     "WW": 176,
+     "WB": 63,
+     "BW": 30,
+     "BB": 327
+    },
+    "expected_indep": {
+     "WW": 82.6,
+     "WB": 156.4,
+     "BW": 123.4,
+     "BB": 233.6
+    },
+    "oe_ratio": {
+     "WW": 2.13,
+     "WB": 0.4,
+     "BW": 0.24,
+     "BB": 1.4
+    }
+   },
+   "robbery": {
+    "n_pairs": 15194,
+    "observed": {
+     "WW": 2109,
+     "WB": 7154,
+     "BW": 429,
+     "BB": 5502
+    },
+    "expected_indep": {
+     "WW": 1547.3,
+     "WB": 7715.7,
+     "BW": 990.7,
+     "BB": 4940.3
+    },
+    "oe_ratio": {
+     "WW": 1.36,
+     "WB": 0.93,
+     "BW": 0.43,
+     "BB": 1.11
+    }
+   },
+   "simple_assault": {
+    "n_pairs": 149656,
+    "observed": {
+     "WW": 65122,
+     "WB": 17579,
+     "BW": 5586,
+     "BB": 61369
+    },
+    "expected_indep": {
+     "WW": 39073.8,
+     "WB": 43627.2,
+     "BW": 31634.2,
+     "BB": 35320.8
+    },
+    "oe_ratio": {
+     "WW": 1.67,
+     "WB": 0.4,
+     "BW": 0.18,
+     "BB": 1.74
+    }
+   }
+  },
+  "I3_statewide": {
+   "agg_assault": {
+    "pairs": 33795,
+    "stranger_pct": 25.5,
+    "known_pct_of_known_rel": 61.8
+   },
+   "homicide": {
+    "pairs": 716,
+    "stranger_pct": 22.2,
+    "known_pct_of_known_rel": 59.6
+   },
+   "robbery": {
+    "pairs": 20927,
+    "stranger_pct": 66.3,
+    "known_pct_of_known_rel": 9.9
+   },
+   "simple_assault": {
+    "pairs": 165795,
+    "stranger_pct": 19.4,
+    "known_pct_of_known_rel": 78.8
+   }
+  },
+  "I2_city": {
+   "agg_assault": {
+    "total": 12974,
+    "resident": 8929,
+    "nonresident": 820,
+    "outside_us": 0,
+    "unknown": 3225,
+    "pct_nonresident_of_known": 8.41
+   },
+   "burglary": {
+    "total": 15063,
+    "resident": 1671,
+    "nonresident": 57,
+    "outside_us": 0,
+    "unknown": 13335,
+    "pct_nonresident_of_known": 3.3
+   },
+   "homicide": {
+    "total": 461,
+    "resident": 348,
+    "nonresident": 53,
+    "outside_us": 0,
+    "unknown": 60,
+    "pct_nonresident_of_known": 13.22
+   },
+   "robbery": {
+    "total": 11140,
+    "resident": 7937,
+    "nonresident": 1626,
+    "outside_us": 0,
+    "unknown": 1577,
+    "pct_nonresident_of_known": 17.0
+   },
+   "sex_offense": {
+    "total": 1551,
+    "resident": 1145,
+    "nonresident": 236,
+    "outside_us": 0,
+    "unknown": 170,
+    "pct_nonresident_of_known": 17.09
+   },
+   "simple_assault": {
+    "total": 60260,
+    "resident": 52978,
+    "nonresident": 4611,
+    "outside_us": 0,
+    "unknown": 2671,
+    "pct_nonresident_of_known": 8.01
+   }
+  },
+  "I1_city": {
+   "agg_assault": {
+    "n_pairs": 4864,
+    "observed": {
+     "WW": 1114,
+     "WB": 1028,
+     "BW": 129,
+     "BB": 2593
+    },
+    "expected_indep": {
+     "WW": 547.4,
+     "WB": 1594.6,
+     "BW": 695.6,
+     "BB": 2026.4
+    },
+    "oe_ratio": {
+     "WW": 2.04,
+     "WB": 0.64,
+     "BW": 0.19,
+     "BB": 1.28
+    }
+   },
+   "homicide": {
+    "n_pairs": 269,
+    "observed": {
+     "WW": 48,
+     "WB": 16,
+     "BW": 11,
+     "BB": 194
+    },
+    "expected_indep": {
+     "WW": 14.0,
+     "WB": 50.0,
+     "BW": 45.0,
+     "BB": 160.0
+    },
+    "oe_ratio": {
+     "WW": 3.42,
+     "WB": 0.32,
+     "BW": 0.24,
+     "BB": 1.21
+    }
+   },
+   "robbery": {
+    "n_pairs": 12315,
+    "observed": {
+     "WW": 1492,
+     "WB": 5964,
+     "BW": 328,
+     "BB": 4531
+    },
+    "expected_indep": {
+     "WW": 1101.9,
+     "WB": 6354.1,
+     "BW": 718.1,
+     "BB": 4140.9
+    },
+    "oe_ratio": {
+     "WW": 1.35,
+     "WB": 0.94,
+     "BW": 0.46,
+     "BB": 1.09
+    }
+   },
+   "simple_assault": {
+    "n_pairs": 62596,
+    "observed": {
+     "WW": 17780,
+     "WB": 7501,
+     "BW": 2105,
+     "BB": 35210
+    },
+    "expected_indep": {
+     "WW": 8031.1,
+     "WB": 17249.9,
+     "BW": 11853.9,
+     "BB": 25461.1
+    },
+    "oe_ratio": {
+     "WW": 2.21,
+     "WB": 0.43,
+     "BW": 0.18,
+     "BB": 1.38
+    }
+   }
+  },
+  "I3_city": {
+   "agg_assault": {
+    "pairs": 7224,
+    "stranger_pct": 46.4,
+    "known_pct_of_known_rel": 35.8
+   },
+   "homicide": {
+    "pairs": 345,
+    "stranger_pct": 24.6,
+    "known_pct_of_known_rel": 38.0
+   },
+   "robbery": {
+    "pairs": 17546,
+    "stranger_pct": 71.8,
+    "known_pct_of_known_rel": 5.7
+   },
+   "simple_assault": {
+    "pairs": 72497,
+    "stranger_pct": 32.9,
+    "known_pct_of_known_rel": 63.9
+   }
+  }
+ }
+}

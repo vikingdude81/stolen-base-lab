@@ -49,3 +49,27 @@ Inputs added: ACS 2023 5-yr **B02001** (race alone) + **B03002** (Hispanic) per 
 - **TEST H4** — per-category composition coefficients (presence+income controlled): the Black-share residual concentrates in **interpersonal-violence categories** (Shoot/Stab +0.021, AggAssault +0.014, Auto Theft +0.012, DUI +0.012, Child Abuse +0.011, Simple Assault +0.010) and is ~zero or negative in volume/administrative ones (Theft −0.001, Drugs 0.000, Sex Crimes +0.002, Burglary +0.002, Prop Dmg −0.002). Hispanic share is negative or nil everywhere.
 - **Interpretation (honest):** composition is not an independent driver of the aggregate per-capita spread — presence carries it. The residual composition signal is category-selective and lands exactly on the resident-scaled violent tail from TEST G: a **place/network effect** (segregated contact geometry), not a property of "the people in the shell." A composition coefficient estimated from residential aggregates cannot distinguish "who lives here" from "which encounter networks touch here" — that identification needs victim/suspect residence × incident location (NIBRS), phase 4.
 - **Caveats:** one metro; race coefficients are associational with the usual place-based confounds (policing intensity, institutional geography — note Weapons +0.005 but Drugs 0.000: enforcement-mix visible); CAD crime coding ≠ adjudication; no victim-side race in Austin CAD (no victim/offender demographics; arrest datasets carry suspect race only, and Austin's are off-portal — phase 4 target: FBI CDE NIBRS victim×offender race matrices nationally).
+
+---
+
+## Phase 4 addendum — FBI NIBRS microdata (TEST I, 2026-12-23)
+
+Question: Austin CAD has no victim/offender demographics and no victim residence. Can the **who** (network adjacency) and the **where-the-denominator-leaks** (nonresident victims) be measured directly from federal incident data?
+
+Inputs: FBI Crime Data Explorer NIBRS 2024 — full incident-level state microdata for **Texas** (1.46M incidents, 1.64M victims, 1.65M offenders) and **Illinois**, plus national NIBRS pivot tables 2024/2025 (Tables 3/7/11/16/24–26). Fetch recipe: `GET /LATEST/s3/signedurl?key=*** (CDE 'Crime Incident-Based Data by State'). Analysis: `scripts/run_nibrs.py` → `data/fbi/test_I_results.json`. Note NIBRS 2024 uses two-digit race codes (10 White, 20 Black, 98/99 unknown/NA) and lettered residency (R/N/U); relationship code **24 = stranger** (9 = friend — easy trap).
+
+- **TEST I1 (pair-level race mixing vs fixed-margin independence expectation)** — among victim-offender linked pairs with both sides known W or B:
+  - TX statewide homicide (n=2,087 pairs): same-group O/E = 1.45 (WW), 1.81 (BB); cross-group = 0.48 (WB), 0.30 (BW).
+  - Austin PD: homicide BB 1.82; agg-assault BB 2.29, BW 0.46; simple assault BB 2.46, BW 0.34.
+  - Chicago PD: homicide WW 3.42, BB 1.21; WB 0.32, BW 0.24; simple assault BW 0.18.
+  - Read: violent encounters are **2–5× rarer across group lines** than residential composition would predict under random mixing. The TEST H composition coefficient is therefore largely an *adjacency-to-one's-own-encounter-network* parameter, not a per-capita propensity. This is the network object bearer theory predicts: the shells carry the statistic, the pairs live in the contact graph.
+- **TEST I2 (victim residency decomposition — the denominator leak, measured)** — among victims with reported residency:
+  - TX statewide: homicide **16.1%** nonresident victims; robbery 15.8%; agg assault 16.3%; sex offenses 21.2%.
+  - IL statewide: homicide **16.3%**; robbery 20.4%; sex offenses 27.3%.
+  - Chicago PD: homicide 13.2%, robbery 17.0%. Austin PD: robbery 16.6% (homicide n too small, 3/17 known-status).
+  - Read: at least ~1/6 of homicide victims in these jurisdictions are absent from the residential population used as the per-capita denominator by shell-style analyses. 39–76% of residency fields are blank, so treat as a **lower bound**; the leak is real and FBI-coded.
+- **TEST I3 (relationship structure per offense group)** — robbery 51% (TX) / 66% (Chicago) stranger; homicide 74% (TX) / 60% (Chicago) known-of-known; simple assault 88% / 79% known. The TEST G two-regime split (crowd-scaled volume crime vs resident-network lethal/domestic crime) is not an Austin artifact — it is the national relationship structure of NIBRS.
+
+**Honest caveats (phase 4):** race is unknown/NA for ~27–40% of offender records — I1 conditions on known-race pairs, and selection could bias O/E either way; fixed-margin O/E is an adjacency approximation, not a full activity-matrix estimate; strong residential segregation mechanically generates homophily even under within-neighborhood random mixing — which is exactly our identification point (composition = geography/network proxy) but must not be over-read as individual-level homophily; residency unknown rates are high (lower bound); TX-2024 homicide city cells are small-n.
+
+**Verdict (phase 4):** the "who" question does not rescue the shell denominators — it dissolves them. Cross-group crime is structurally rare (so per-capita shell rates misattribute contact-graph position to resident populations), the denominators leak ≥16% of homicide victims by FBI's own residency flag, and the volume/lethal regime split is national. Diogenes' 28x stands on three artifacts at once: presence (phase 1), category mixing (phase 2), and contaminated denominators (phase 4).
