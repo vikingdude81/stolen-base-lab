@@ -3,8 +3,9 @@ import json, math
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-S = r"C:/Users/akbon/AppData/Local/hermes/cache/scratch"
-data = json.load(open(S+"/austin_bg_test.json"))
+import os
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+data = json.load(open(R+"/data/austin_bg_test.json"))
 x=[d[6]+0.5 for d in data]; yc=[d[5]+0.5 for d in data]; yv=[d[7]+0.5 for d in data]
 fig,ax=plt.subplots(1,2,figsize=(13,6),sharex=True)
 for a,y,lab,c in [(ax[0],yc,"total crime calls","tab:red"),(ax[1],yv,"violent crime calls","tab:purple")]:
@@ -25,5 +26,5 @@ for a,y,lab,c in [(ax[0],yc,"total crime calls","tab:red"),(ax[1],yv,"violent cr
     a.grid(alpha=0.25,ls=':')
 fig.suptitle('Austin CAD 2024, 648 census block groups (1.08M residents): crime per resident scales ~1:1 with presence per resident',fontsize=11)
 plt.tight_layout(rect=[0,0,1,0.94])
-plt.savefig(S+"/stolen_base_test.png",dpi=130)
+plt.savefig(R+"/figures/stolen_base_test.png",dpi=130)
 print("saved")

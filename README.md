@@ -65,8 +65,15 @@ scripts/  run_tests.py           reproduce all tests from data/ (stdlib)
 ## Data sources (public, no keys, no FOIA)
 
 - Austin APD 911 Calls for Service 2023–2026 — data.austintexas.gov Socrata `e687-fx2y`
-- ACS 2023 5-yr B01003/B19013 by block group — Census keyless table API
+- ACS 2023 5-yr B01003/B02001/B03002/B19013 — Census keyless table API
 - Austin census-block-group boundaries (`dwa9-qvcr`) for land area
+- FBI CDE NIBRS 2024 incident microdata (TX/IL/CA) — cde.ucr.cjis.gov
+- Long Beach PD RIPA stop-level microdata 2024 (8,286 stops) — data.longbeach.gov `police-stop-data-ripa-copy`
+
+## Figures & citation
+
+All figures: `figures/` (gallery + captions in `docs/FIGURES.md`; regenerate via `scripts/*_plot.py` + `scripts/stamp_sources.py`).
+Cite as: **Alex Bone (@cryptus_radarus), *stolen-base-lab*, github.com/vikingdude81/stolen-base-lab (CC0), 2026.**
 
 ## Honest limits
 

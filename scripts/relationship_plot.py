@@ -18,17 +18,19 @@ fig, axes = plt.subplots(1, 3, figsize=(16, 6.2))
 
 # ---- A: involvement vs population shares
 ax = axes[0]
-groups = [('Austin homicide', 'TX_homicide'), ('Austin robbery', 'TX_robbery'),
-          ('Chicago homicide', 'IL_homicide'), ('Chicago robbery', 'IL_robbery')]
+groups = [('Austin homicide', 'Austin_homicide'), ('Austin robbery', 'Austin_robbery'),
+          ('Chicago homicide', 'Chicago_homicide'), ('Chicago robbery', 'Chicago_robbery')]
 x = 0; tickpos = []; ticklab = []
 for gname, key in groups:
     r = i4[key]
+    offB = r['off_share']['B'] * 100
+    victB = r['vict_share']['B'] * 100
     ax.bar(x+0, r['pop_B_share']*100, 0.55, color='#9aa5b1', label='Black pop. share' if x==0 else None)
-    ax.bar(x+0.6, r['vict_B_share']*100, 0.55, color='#2e86c1', label='Black victims' if x==0 else None)
-    ax.bar(x+1.2, r['off_B_share']*100, 0.55, color='#c0392b', label='Black offenders (known)' if x==0 else None)
-    n = r['off_n_known']
-    skew = r['off_B_share']/r['pop_B_share']
-    ax.text(x+1.2, r['off_B_share']*100+1.5, f'x{skew:.1f}', ha='center', fontsize=9, weight='bold')
+    ax.bar(x+0.6, victB, 0.55, color='#2e86c1', label='Black victims' if x==0 else None)
+    ax.bar(x+1.2, offB, 0.55, color='#c0392b', label='Black offenders (known)' if x==0 else None)
+    n = r['off_n_known_unique']
+    skew = r['off_share']['B']/r['pop_B_share']
+    ax.text(x+1.2, offB+1.5, f'x{skew:.1f}', ha='center', fontsize=9, weight='bold')
     tickpos.append(x+0.6); ticklab.append(gname); x += 2.2
 ax.set_xticks(tickpos); ax.set_xticklabels(ticklab, fontsize=9)
 ax.set_ylabel('% Black (of known-race cases)')
@@ -39,8 +41,8 @@ ax.legend(fontsize=8, loc='upper left')
 ax = axes[1]
 labels = ['Austin\nhomicide', 'Austin\nagg. assault', 'Austin\nrobbery',
           'Chicago\nhomicide', 'Chicago\nagg. assault', 'Chicago\nrobbery']
-keys = ['TX_homicide','TX_agg_assault','TX_robbery','IL_homicide','IL_agg_assault','IL_robbery']
-oe = [i4[k]['O_E_cross'] for k in keys]
+keys = ['Austin_homicide','Austin_agg_assault','Austin_robbery','Chicago_homicide','Chicago_agg_assault','Chicago_robbery']
+oe = [i4[k]['O_E_cross_WB'] for k in keys]
 cols = ['#2e86c1' if v <= 1 else '#c0392b' for v in oe]
 ax.bar(range(6), oe, color=cols)
 ax.axhline(1.0, ls='--', c='k', lw=1.2)
@@ -71,6 +73,8 @@ ax.set_title('C. Relationship structure\nhomicide skews known-network; robbery i
 ax.legend(fontsize=8, loc='lower right')
 
 fig.suptitle('The relationship structure of crime — FBI NIBRS 2024 microdata (TX & IL)', fontsize=13, weight='bold', y=0.99)
-fig.tight_layout(rect=[0,0,1,0.955])
+fig.text(0.99, 0.01, 'Source: stolen-base-lab (github.com/vikingdude81/stolen-base-lab) - Alex Bone / @cryptus_radarus. FBI CDE NIBRS 2024 + ACS 2023.',
+         ha='right', fontsize=7, color='#555')
+fig.tight_layout(rect=[0,0.02,1,0.955])
 out = os.path.join(ROOT, 'figures', 'relationship_structure.png')
 fig.savefig(out, dpi=150); print(out)
