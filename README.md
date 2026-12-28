@@ -73,6 +73,7 @@ scripts/  run_tests.py           reproduce all tests from data/ (stdlib)
 ## Figures & citation
 
 All figures: `figures/` (gallery + captions in `docs/FIGURES.md`; regenerate via `scripts/*_plot.py` + `scripts/stamp_sources.py`).
+Reports: `WRITEUP.md` (shell-chart stolen-base decomposition) and `WRITEUP_rarity.md` (the "it's only 1%" rarity audit — homicide numbers, racial breakdown, victim/offender concordance test; shareable graphic: `figures/cross_city_skew.png`).
 Cite as: **Alex Bone (@cryptus_radarus), *stolen-base-lab*, github.com/vikingdude81/stolen-base-lab (CC0), 2026.**
 
 ## Honest limits
