@@ -41,6 +41,27 @@ So ordinarily, offender-share statistics must be discounted. **But homicide fail
 
 Murders get reported (near-complete) and mostly cleared, so victim and offender sides agree. **The 3.8× homicide ratio is the one number in this whole debate that survives our own measurement-pipeline objection.** Both debaters must argue from it.
 
+## 3b. The full crime x race map, with chance baselines (permutation/ANOVA pass)
+
+`scripts/crime_race_map.py` — every category's victim and offender record composition vs the Black population share, with the EXACT two-sided binomial p-value under a race-label-random null (the analytic limit of permuting labels across the population base). Selected TX rows (pop Black share 20.7%):
+
+- homicide: victim 42.8% (skew 2.07) vs offender 49.5% (skew 2.39) — p ~ 1e-107 / 1e-159
+- robbery: victim 26.2% (skew 1.27) vs offender **60.1% (skew 2.90)**
+- larceny/theft: victim 20.9% (**skew 1.01, at parity**) vs offender 39.4% (skew 1.90)
+- narcotics: victim 22.5% (skew 1.09) vs offender 31.4% (skew 1.51) — on 186k offender records
+- burglary: victim 16.9% (**below** parity) vs offender 40.7% (skew 1.96)
+
+Illinois (pop Black 18.0%) is starker: robbery victim 42.0% vs offender 83.2%; burglary victim 18.2% (p=0.84 — pure chance) vs offender 78.3% (skew 4.35).
+
+`scripts/anova_crime_race.py` — one-way ANOVA of record race composition across categories: F ~ 930-1,163 (TX), eta^2 ~ 0.01-0.03 — category explains a slice of composition. The load-bearing test is the **two-way (category x victim/offender role) OLS with incident-clustered SEs**: interaction F = 4,226 (TX) / 1,891 (IL), p ~ 0 — the victim/offender gap depends on the crime category. Per-category offender-minus-victim gaps (cluster-robust, pp = percentage points):
+
+- TX: robbery **+34.8** [32.2, 37.4]; burglary +21.8; larceny +18.9; weapons +13.8; motor theft +12.4; **homicide +10.2** [2.9, 17.5]; narcotics +10.2; agg assault +7.8; simple assault +6.6.
+- IL: burglary **+58.5**; robbery +40.2; weapons +28.3; larceny +20.8; motor theft +20.7; narcotics +14.8; **homicide -1.0 [-11.1, +9.0], p=0.84 — perfect concordance**.
+
+Reading: contact-dependent categories (robbery, burglary, larceny, narcotics, weapons) show large, highly significant victim-to-offender inflation; homicide — near-complete reporting — shows the smallest gap (zero in IL, +10pp in TX). The ANOVA interaction is the formal statement of the concordance test in §3. Permutation role-swap nulls for each category (`scripts/permutation_skew_test.py`) give the same picture incident-wise.
+
+Caveat: gaps measure the recorded ledger, not offending behavior; they bound how much of an offender-share statistic can be attributed to contact-stage selection.
+
 ## 4. Who the "1%" actually kills
 
 The pair-structure test (I1) shows homicides are overwhelmingly **intra-racial** (within-group pair O/E 1.2–3.4 vs cross-group 0.2–0.6). The rare violent fraction primarily victimizes its own community: **835 Black homicide victims in TX 2024**, the largest victim block. The rarity defense, whatever its intent, mostly obscures harm done to the group it claims to defend.

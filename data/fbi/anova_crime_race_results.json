@@ -1,0 +1,300 @@
+{
+  "TX": {
+    "oneway_victim": {
+      "f": 929.8474017314999,
+      "p": 0.0,
+      "eta2": 0.01014968247678845,
+      "categories": [
+        "homicide",
+        "sex_offense",
+        "violent_destr",
+        "robbery",
+        "agg_assault",
+        "simple_assault",
+        "burglary",
+        "larceny_theft",
+        "motor_theft",
+        "weapons",
+        "narcotics"
+      ],
+      "kruskal_h": 9204.198955345295,
+      "kruskal_p": 0.0
+    },
+    "oneway_offender": {
+      "f": 1162.728316986459,
+      "p": 0.0,
+      "eta2": 0.013633088329063205,
+      "categories": [
+        "homicide",
+        "sex_offense",
+        "violent_destr",
+        "robbery",
+        "agg_assault",
+        "simple_assault",
+        "burglary",
+        "larceny_theft",
+        "motor_theft",
+        "weapons",
+        "narcotics"
+      ],
+      "kruskal_h": 11468.903722266155,
+      "kruskal_p": 0.0
+    },
+    "twoway_C(cat)": {
+      "F": 41533.42000949251,
+      "p": 0.0
+    },
+    "twoway_C(role)": {
+      "F": -5.172144635342536e-11,
+      "p": 1.0
+    },
+    "twoway_C(cat):C(role)": {
+      "F": 4225.719490507687,
+      "p": 0.0
+    },
+    "twoway_gap": {
+      "homicide": {
+        "gap_pp": 10.2,
+        "ci_pp": [
+          2.9,
+          17.5
+        ],
+        "p": 0.006275178595444584
+      },
+      "sex_offense": {
+        "gap_pp": 6.9,
+        "ci_pp": [
+          2.2,
+          11.6
+        ],
+        "p": 0.0038351775453498776
+      },
+      "violent_destr": {
+        "gap_pp": 7.2,
+        "ci_pp": [
+          5.4,
+          9.0
+        ],
+        "p": 4.569500834758722e-15
+      },
+      "robbery": {
+        "gap_pp": 34.8,
+        "ci_pp": [
+          32.2,
+          37.4
+        ],
+        "p": 1.3551425121244525e-152
+      },
+      "agg_assault": {
+        "gap_pp": 7.8,
+        "ci_pp": [
+          6.6,
+          8.9
+        ],
+        "p": 1.2719202959819869e-41
+      },
+      "simple_assault": {
+        "gap_pp": 6.6,
+        "ci_pp": [
+          6.1,
+          7.0
+        ],
+        "p": 2.5184852059696893e-179
+      },
+      "burglary": {
+        "gap_pp": 21.8,
+        "ci_pp": [
+          12.5,
+          31.2
+        ],
+        "p": 4.573391023179053e-06
+      },
+      "larceny_theft": {
+        "gap_pp": 18.9,
+        "ci_pp": [
+          18.1,
+          19.7
+        ],
+        "p": 0.0
+      },
+      "motor_theft": {
+        "gap_pp": 12.4,
+        "ci_pp": [
+          10.6,
+          14.3
+        ],
+        "p": 1.224004779837542e-40
+      },
+      "weapons": {
+        "gap_pp": 13.8,
+        "ci_pp": [
+          12.1,
+          15.4
+        ],
+        "p": 3.1287816555082242e-58
+      },
+      "narcotics": {
+        "gap_pp": 10.2,
+        "ci_pp": [
+          7.6,
+          12.9
+        ],
+        "p": 4.301836921303961e-14
+      }
+    }
+  },
+  "IL": {
+    "oneway_victim": {
+      "f": 774.2026741966481,
+      "p": 0.0,
+      "eta2": 0.025671225008498364,
+      "categories": [
+        "homicide",
+        "sex_offense",
+        "violent_destr",
+        "robbery",
+        "agg_assault",
+        "simple_assault",
+        "burglary",
+        "larceny_theft",
+        "motor_theft",
+        "weapons",
+        "narcotics",
+        "DUI"
+      ],
+      "kruskal_h": 8297.889758072195,
+      "kruskal_p": 0.0
+    },
+    "oneway_offender": {
+      "f": 824.4179612194325,
+      "p": 0.0,
+      "eta2": 0.030191865002772968,
+      "categories": [
+        "homicide",
+        "sex_offense",
+        "violent_destr",
+        "robbery",
+        "agg_assault",
+        "simple_assault",
+        "burglary",
+        "larceny_theft",
+        "motor_theft",
+        "weapons",
+        "narcotics",
+        "DUI"
+      ],
+      "kruskal_h": 8795.13181022793,
+      "kruskal_p": 0.0
+    },
+    "twoway_C(cat)": {
+      "F": 2520.5755288669025,
+      "p": 0.0
+    },
+    "twoway_C(role)": {
+      "F": 6.733534410765383,
+      "p": 0.009461693717794017
+    },
+    "twoway_C(cat):C(role)": {
+      "F": 1890.7135468630916,
+      "p": 0.0
+    },
+    "twoway_gap": {
+      "homicide": {
+        "gap_pp": -1.0,
+        "ci_pp": [
+          -11.1,
+          9.0
+        ],
+        "p": 0.8411086808486371
+      },
+      "sex_offense": {
+        "gap_pp": 11.2,
+        "ci_pp": [
+          6.3,
+          16.0
+        ],
+        "p": 6.0850940568305565e-06
+      },
+      "violent_destr": {
+        "gap_pp": 6.4,
+        "ci_pp": [
+          4.5,
+          8.2
+        ],
+        "p": 4.1867262132738916e-11
+      },
+      "robbery": {
+        "gap_pp": 40.2,
+        "ci_pp": [
+          38.1,
+          42.2
+        ],
+        "p": 0.0
+      },
+      "agg_assault": {
+        "gap_pp": 9.1,
+        "ci_pp": [
+          7.5,
+          10.7
+        ],
+        "p": 1.5400067487049424e-29
+      },
+      "simple_assault": {
+        "gap_pp": 8.9,
+        "ci_pp": [
+          8.5,
+          9.3
+        ],
+        "p": 0.0
+      },
+      "burglary": {
+        "gap_pp": 58.5,
+        "ci_pp": [
+          48.5,
+          68.6
+        ],
+        "p": 2.122859639267632e-30
+      },
+      "larceny_theft": {
+        "gap_pp": 20.8,
+        "ci_pp": [
+          19.9,
+          21.7
+        ],
+        "p": 0.0
+      },
+      "motor_theft": {
+        "gap_pp": 20.7,
+        "ci_pp": [
+          18.5,
+          22.9
+        ],
+        "p": 2.9422119452867464e-77
+      },
+      "weapons": {
+        "gap_pp": 28.3,
+        "ci_pp": [
+          26.7,
+          30.0
+        ],
+        "p": 9.899817292534714e-248
+      },
+      "narcotics": {
+        "gap_pp": 14.8,
+        "ci_pp": [
+          10.9,
+          18.6
+        ],
+        "p": 4.7680654977016134e-14
+      },
+      "DUI": {
+        "gap_pp": 11.2,
+        "ci_pp": [
+          2.7,
+          19.7
+        ],
+        "p": 0.009932184044263633
+      }
+    }
+  }
+}
