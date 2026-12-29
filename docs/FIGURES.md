@@ -18,3 +18,6 @@ All figures regenerate from committed JSON via `scripts/*.py` (run with `E:/lpf_
 ## Phase 6 — enforcement contact stage (Long Beach RIPA 2024)
 - **over_policing_lb.png** — TEST I5 stop shares vs residents (Black 2.06×, Hispanic 1.00×, White 0.72×, Asian 0.47×) and search-rate vs corrected evidence-yield bubble. Corrected yields (erratum 2026-12-23): Black 21.9% vs White 13.5% per search — the old "yield parity" claim is withdrawn; Black search rate is 1.5× overall, 2.64× within traffic stops.
 - **counterfactual_lb_i6.png** — TEST I6 accounting scenarios: Black stopped at White per-capita rate → arrests 226→79; White at Black rate → 110→314 ("white crime" triples with zero behavior change). Policy effect unidentified — CF-A2 traffic-first removal → 196 not 79.
+
+## fig_gap_ladder.png — the "what survives" ladder (2026-12-28)
+Dumbbell per crime category: victim-record skew (open) -> offender-record skew (filled), sorted by ANOVA-clustered victim->offender gap; homicide gold in both panels. Dagger = permutation role-swap verified. Source: scripts/make_gap_figure.py over crime_race_map / anova_crime_race / permutation_skew results JSONs.
