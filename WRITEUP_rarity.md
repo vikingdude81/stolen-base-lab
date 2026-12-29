@@ -58,7 +58,11 @@ Illinois (pop Black 18.0%) is starker: robbery victim 42.0% vs offender 83.2%; b
 - TX: robbery **+34.8** [32.2, 37.4]; burglary +21.8; larceny +18.9; weapons +13.8; motor theft +12.4; **homicide +10.2** [2.9, 17.5]; narcotics +10.2; agg assault +7.8; simple assault +6.6.
 - IL: burglary **+58.5**; robbery +40.2; weapons +28.3; larceny +20.8; motor theft +20.7; narcotics +14.8; **homicide -1.0 [-11.1, +9.0], p=0.84 — perfect concordance**.
 
-Reading: contact-dependent categories (robbery, burglary, larceny, narcotics, weapons) show large, highly significant victim-to-offender inflation; homicide — near-complete reporting — shows the smallest gap (zero in IL, +10pp in TX). The ANOVA interaction is the formal statement of the concordance test in §3. Permutation role-swap nulls for each category (`scripts/permutation_skew_test.py`) give the same picture incident-wise.
+Reading: contact-dependent categories (robbery, burglary, larceny, narcotics, weapons) show large, highly significant victim-to-offender inflation; homicide — near-complete reporting — shows the smallest gap (zero in IL, +10pp in TX). The ANOVA interaction is the formal statement of the concordance test in §3. Permutation role-swap nulls for each category (`scripts/permutation_skew_test.py`) give the same picture incident-wise:
+
+- TX: homicide Δ +6.7pp [3.7, 9.6] perm p=0.0002; robbery Δ +33.9pp p=0.001; agg assault +7.1pp; violent-all +12.7pp.
+- IL: homicide Δ +2.5pp [-3.0, +7.6] perm **p=0.094 — concordance cannot be rejected**; robbery Δ +41.2pp p=0.001; violent-all +21.5pp.
+- Incident-cluster bootstrap CIs on skews, e.g. TX homicide victim 2.07 [1.93, 2.20] vs offender 2.39 [2.24, 2.54]; IL 3.77 [3.53, 4.01] vs 3.90 [3.61, 4.18] — overlapping in IL.
 
 Caveat: gaps measure the recorded ledger, not offending behavior; they bound how much of an offender-share statistic can be attributed to contact-stage selection.
 

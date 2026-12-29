@@ -1,0 +1,174 @@
+{
+  "TX": {
+    "homicide": {
+      "incidents": 1498,
+      "vict_share": 0.4282,
+      "off_share": 0.4952,
+      "vict_skew": 2.07,
+      "vict_skew_ci": [
+        1.93,
+        2.2
+      ],
+      "off_skew": 2.39,
+      "off_skew_ci": [
+        2.24,
+        2.54
+      ],
+      "delta_pp": 6.7,
+      "delta_ci_pp": [
+        3.7,
+        9.6
+      ],
+      "perm_p": 0.0002
+    },
+    "robbery": {
+      "incidents": 19525,
+      "vict_share": 0.2625,
+      "off_share": 0.6014,
+      "vict_skew": 1.27,
+      "vict_skew_ci": [
+        1.24,
+        1.3
+      ],
+      "off_skew": 2.9,
+      "off_skew_ci": [
+        2.86,
+        2.94
+      ],
+      "delta_pp": 33.9,
+      "delta_ci_pp": [
+        33.0,
+        34.8
+      ],
+      "perm_p": 0.001
+    },
+    "agg_assault": {
+      "incidents": 69530,
+      "vict_share": 0.3308,
+      "off_share": 0.4014,
+      "vict_skew": 1.6,
+      "vict_skew_ci": [
+        1.58,
+        1.61
+      ],
+      "off_skew": 1.94,
+      "off_skew_ci": [
+        1.92,
+        1.96
+      ],
+      "delta_pp": 7.1,
+      "delta_ci_pp": [
+        6.7,
+        7.5
+      ],
+      "perm_p": 0.001
+    },
+    "violent_all": {
+      "incidents": 111322,
+      "vict_share": 0.3024,
+      "off_share": 0.4289,
+      "vict_skew": 1.46,
+      "vict_skew_ci": [
+        1.45,
+        1.47
+      ],
+      "off_skew": 2.07,
+      "off_skew_ci": [
+        2.05,
+        2.09
+      ],
+      "delta_pp": 12.7,
+      "delta_ci_pp": [
+        12.3,
+        13.0
+      ],
+      "perm_p": 0.001
+    }
+  },
+  "IL": {
+    "homicide": {
+      "incidents": 653,
+      "vict_share": 0.6779,
+      "off_share": 0.7028,
+      "vict_skew": 3.77,
+      "vict_skew_ci": [
+        3.53,
+        4.01
+      ],
+      "off_skew": 3.9,
+      "off_skew_ci": [
+        3.61,
+        4.18
+      ],
+      "delta_pp": 2.5,
+      "delta_ci_pp": [
+        -3.0,
+        7.6
+      ],
+      "perm_p": 0.0942
+    },
+    "robbery": {
+      "incidents": 10972,
+      "vict_share": 0.4205,
+      "off_share": 0.8325,
+      "vict_skew": 2.34,
+      "vict_skew_ci": [
+        2.28,
+        2.39
+      ],
+      "off_skew": 4.62,
+      "off_skew_ci": [
+        4.58,
+        4.68
+      ],
+      "delta_pp": 41.2,
+      "delta_ci_pp": [
+        40.0,
+        42.5
+      ],
+      "perm_p": 0.001
+    },
+    "agg_assault": {
+      "incidents": 14418,
+      "vict_share": 0.4733,
+      "off_share": 0.5664,
+      "vict_skew": 2.63,
+      "vict_skew_ci": [
+        2.58,
+        2.68
+      ],
+      "off_skew": 3.15,
+      "off_skew_ci": [
+        3.09,
+        3.2
+      ],
+      "delta_pp": 9.3,
+      "delta_ci_pp": [
+        8.3,
+        10.3
+      ],
+      "perm_p": 0.001
+    },
+    "violent_all": {
+      "incidents": 33832,
+      "vict_share": 0.4309,
+      "off_share": 0.6455,
+      "vict_skew": 2.39,
+      "vict_skew_ci": [
+        2.36,
+        2.43
+      ],
+      "off_skew": 3.59,
+      "off_skew_ci": [
+        3.55,
+        3.62
+      ],
+      "delta_pp": 21.5,
+      "delta_ci_pp": [
+        20.8,
+        22.2
+      ],
+      "perm_p": 0.001
+    }
+  }
+}
